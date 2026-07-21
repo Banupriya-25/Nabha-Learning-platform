@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications - Nabha School LMS</title>
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+      :root {
+        --primary-cyan: #00bcd4;
+        --accent-brown: #AC7F5E;
+        --sidebar-width: 250px;
+      }
+      body {
+        background-color: #f4f6f9;
+        font-family: 'Inter', sans-serif;
+      }
+      .wrapper {
+        display: flex;
+        width: 100%;
+      }
+      #sidebar {
+        min-width: var(--sidebar-width);
+        max-width: var(--sidebar-width);
+        background: #1e2229;
+        color: #fff;
+        min-height: 100vh;
+        z-index: 999;
+      }
+      #sidebar ul.components {
+        padding: 20px 0;
+      }
+      #sidebar ul li a {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        color: #a3afc2;
+        text-decoration: none;
+        border-left: 3px solid transparent;
+      }
+      #sidebar ul li a:hover, #sidebar ul li.active > a {
+        color: #fff;
+        background: #282e38;
+        border-left-color: var(--primary-cyan);
+      }
+      #content {
+        width: 100%;
+        min-height: 100vh;
+      }
+      .navbar-custom {
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        padding: 15px 30px;
+      }
+      .notif-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        background: #fff;
+        padding: 20px;
+        margin-bottom: 15px;
+        border-left: 4px solid transparent;
+        transition: transform 0.2s;
+      }
+      .notif-card.unread {
+        border-left-color: var(--primary-cyan);
+        background-color: #f0fdfe;
+      }
+      .notif-icon-box {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="wrapper">
+      <!-- SIDEBAR -->
+      <nav id="sidebar">
+        <div class="sidebar-header p-4" style="background: #15181d; border-bottom: 1px solid #2b313a;">
+          <h5 class="fw-bold mb-0 text-white"><i class="fa-solid fa-graduation-cap text-info me-2"></i>Nabha School</h5>
+          <span class="text-muted small">Systems Admin</span>
+        </div>
+
+        <ul class="list-unstyled components">
+          <li>
+            <a href="index.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+          </li>
+          <li>
+            <a href="student.html"><i class="fa-solid fa-user-graduate"></i> Students Panel</a>
+          </li>
+          <li>
+            <a href="instructors.html"><i class="fa-solid fa-chalkboard-user"></i> Educators Panel</a>
+          </li>
+          <li>
+            <a href="report.html"><i class="fa-solid fa-file-invoice"></i> Audit & Reports</a>
+          </li>
+          <li>
+            <a href="settings.html"><i class="fa-solid fa-sliders"></i> Portal Settings</a>
+          </li>
+          <li>
+            <a href="Profile.html"><i class="fa-solid fa-user-circle"></i> Profile</a>
+          </li>
+          <li class="active">
+            <a href="notification.html"><i class="fa-solid fa-bell"></i> Notifications</a>
+          </li>
+          <li class="mt-4">
+            <a href="#" id="logoutBtn" class="text-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- MAIN CONTENT -->
+      <div id="content">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-custom">
+          <div class="container-fluid p-0">
+            <h4 class="fw-bold mb-0 text-dark">Notification Center</h4>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+              <span class="badge bg-dark text-white">Punjab Board Administrator</span>
+              <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 35px; height: 35px;" id="avatarInitial">A</div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="container-fluid p-4">
+          <!-- Intro -->
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+            <div>
+              <h5 class="fw-bold text-dark mb-1">Administrative Alerts</h5>
+              <p class="text-muted small mb-0">Stay updated on security issues, database backups, and new teacher credential submissions.</p>
+            </div>
+            <div class="mt-3 mt-md-0 d-flex gap-2">
+              <button class="btn btn-outline-info btn-sm fw-bold px-3" id="markAllBtn">Mark All As Read</button>
+              <select class="form-select form-select-sm" style="width: 140px;" id="filterSelect">
+                <option value="all">Show All</option>
+                <option value="unread">Show Unread</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- List -->
+          <div id="notifList">
+            <!-- Dynamic rows -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE = window.location.origin + '/api';
+      const token = localStorage.getItem('token');
+      const userRole = localStorage.getItem('userRole');
+
+      if (!token || userRole !== 'admin') {
+        window.location.href = '/index.html';
+      }
+
+      // Pre-fill Name
+      const adminName = localStorage.getItem('userName') || 'Administrator';
+      document.getElementById('avatarInitial').innerText = adminName.charAt(0).toUpperCase();
+
+      // Notifications Mock database
+      let adminNotifs = [
+        {
+          id: 'adm_notif_1',
+          title: 'New Educator Registration pending review',
+          body: 'Educator Mrs. Sharma registered an account specializing in Mathematics. Please review credentials and employee files in instructors panel.',
+          type: 'teacher',
+          unread: true,
+          time: '30 Mins Ago'
+        },
+        {
+          id: 'adm_notif_2',
+          title: 'System Security Warning',
+          body: 'Three consecutive failed authentication attempts detected for "guest@nabhaschool.com" from terminal address IP 182.72.114.30.',
+          type: 'security',
+          unread: true,
+          time: '2 Hours Ago'
+        },
+        {
+          id: 'adm_notif_3',
+          title: 'Daily Cloud Database Backup Completed',
+          body: 'LMS JSON schema registry records successfully archived and verified. Integrity hash match successful.',
+          type: 'backup',
+          unread: false,
+          time: '1 Day Ago'
+        }
+      ];
+
+      function renderNotifications() {
+        const list = document.getElementById('notifList');
+        const filterVal = document.getElementById('filterSelect').value;
+
+        let filtered = adminNotifs;
+        if (filterVal === 'unread') {
+          filtered = adminNotifs.filter(n => n.unread);
+        }
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="card p-5 text-center text-muted"><p class="mb-0">No notifications found.</p></div>`;
+          return;
+        }
+
+        list.innerHTML = '';
+        filtered.forEach(item => {
+          let iconHtml = '';
+          if (item.type === 'teacher') {
+            iconHtml = `<div class="notif-icon-box bg-primary-subtle text-primary"><i class="fa-solid fa-chalkboard-user"></i></div>`;
+          } else if (item.type === 'security') {
+            iconHtml = `<div class="notif-icon-box bg-danger-subtle text-danger"><i class="fa-solid fa-shield-halved"></i></div>`;
+          } else {
+            iconHtml = `<div class="notif-icon-box bg-success-subtle text-success"><i class="fa-solid fa-database"></i></div>`;
+          }
+
+          list.innerHTML += `
+            <div class="card notif-card ${item.unread ? 'unread' : ''}" id="card_${item.id}">
+              <div class="d-flex align-items-start gap-3">
+                ${iconHtml}
+                <div class="flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h6 class="fw-bold text-dark mb-0">${item.title}</h6>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="text-muted small x-small">${item.time}</span>
+                      ${item.unread ? `<button class="btn btn-link btn-sm text-info p-0 text-decoration-none fw-bold" onclick="markAsRead('${item.id}')">Mark read</button>` : ''}
+                    </div>
+                  </div>
+                  <p class="text-muted small mb-0">${item.body}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      window.markAsRead = function(id) {
+        const notif = adminNotifs.find(n => n.id === id);
+        if (notif) {
+          notif.unread = false;
+          renderNotifications();
+        }
+      };
+
+      document.getElementById('markAllBtn').addEventListener('click', () => {
+        adminNotifs.forEach(n => n.unread = false);
+        renderNotifications();
+      });
+
+      document.getElementById('filterSelect').addEventListener('change', renderNotifications);
+
+      // Launch
+      renderNotifications();
+
+      // Logout handler
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.clear();
+        window.location.href = '/index.html';
+      });
+    </script>
+  </body>
+</html>

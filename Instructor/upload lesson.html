@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload Lesson - Nabha School LMS</title>
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+      :root {
+        --primary-cyan: #00bcd4;
+        --accent-brown: #AC7F5E;
+        --sidebar-width: 250px;
+      }
+      body {
+        background-color: #f4f6f9;
+        font-family: 'Inter', sans-serif;
+      }
+      .wrapper {
+        display: flex;
+        width: 100%;
+      }
+      #sidebar {
+        min-width: var(--sidebar-width);
+        max-width: var(--sidebar-width);
+        background: #1e2229;
+        color: #fff;
+        min-height: 100vh;
+        z-index: 999;
+      }
+      #sidebar ul.components {
+        padding: 20px 0;
+      }
+      #sidebar ul li a {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        color: #a3afc2;
+        text-decoration: none;
+        border-left: 3px solid transparent;
+      }
+      #sidebar ul li a:hover, #sidebar ul li.active > a {
+        color: #fff;
+        background: #282e38;
+        border-left-color: var(--primary-cyan);
+      }
+      #content {
+        width: 100%;
+        min-height: 100vh;
+      }
+      .navbar-custom {
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        padding: 15px 30px;
+      }
+      .upload-card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        background: #fff;
+      }
+      .dropzone {
+        border: 2px dashed #cbd5e0;
+        border-radius: 12px;
+        padding: 40px 20px;
+        text-align: center;
+        background-color: #f7fafc;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .dropzone:hover {
+        border-color: var(--primary-cyan);
+        background-color: #e6fcfd;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="wrapper">
+      <!-- SIDEBAR -->
+      <nav id="sidebar">
+        <div class="sidebar-header p-4" style="background: #15181d; border-bottom: 1px solid #2b313a;">
+          <h5 class="fw-bold mb-0 text-white"><i class="fa-solid fa-graduation-cap text-info me-2"></i>Nabha School</h5>
+          <span class="text-muted small">Educator Dashboard</span>
+        </div>
+
+        <ul class="list-unstyled components">
+          <li>
+            <a href="Instructor.html"><i class="fa-solid fa-house-laptop"></i> Dashboard</a>
+          </li>
+          <li class="active">
+            <a href="upload lesson.html"><i class="fa-solid fa-video"></i> Upload Lesson</a>
+          </li>
+          <li>
+            <a href="upload note.html"><i class="fa-solid fa-file-pdf"></i> Upload Notes</a>
+          </li>
+          <li>
+            <a href="Create Quiz.html"><i class="fa-solid fa-plus-circle"></i> Create Quiz</a>
+          </li>
+          <li>
+            <a href="Progress.html"><i class="fa-solid fa-chart-line"></i> Student Progress</a>
+          </li>
+          <li>
+            <a href="Doubts.html"><i class="fa-solid fa-comments"></i> Doubts Board</a>
+          </li>
+          <li>
+            <a href="Profile.html"><i class="fa-solid fa-user-circle"></i> Profile</a>
+          </li>
+          <li>
+            <a href="Notification.html"><i class="fa-solid fa-bell"></i> Notifications</a>
+          </li>
+          <li class="mt-4">
+            <a href="#" id="logoutBtn" class="text-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- MAIN CONTENT -->
+      <div id="content">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-custom">
+          <div class="container-fluid p-0">
+            <h4 class="fw-bold mb-0 text-dark">Upload Video Lecture</h4>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+              <span class="badge bg-info text-dark" id="instructorSubjectDisplay">Mathematics Specialist</span>
+              <div class="bg-info text-dark rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 35px; height: 35px;" id="avatarInitial">T</div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="container-fluid p-4">
+          <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+              <div class="card upload-card p-4 p-md-5">
+                <div class="mb-4">
+                  <h5 class="fw-bold text-dark mb-1">Create New Video Lecture Lesson</h5>
+                  <p class="text-muted small">Upload mp4 lecture assets or link official educational YouTube links. All details are synchronized directly to PSEB students class screens.</p>
+                </div>
+
+                <div id="uploadAlert" class="alert d-none"></div>
+
+                <!-- FORM -->
+                <form id="uploadLessonForm" enctype="multipart/form-data">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-8">
+                      <label class="form-label small fw-semibold">Lecture Title</label>
+                      <input type="text" class="form-control" id="lessonTitle" placeholder="e.g. Real Numbers - Chapter 1: Introduction" required>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-semibold">Category Type</label>
+                      <input type="text" class="form-control" id="lessonCategory" placeholder="e.g. Core Curriculum, Revision" required>
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                      <label class="form-label small fw-semibold">Subject Division</label>
+                      <select class="form-select" id="lessonSubject" required>
+                        <option value="" disabled selected>Select subject...</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Science">Science (Physics/Chemistry/Bio)</option>
+                        <option value="English">English</option>
+                        <option value="Punjabi">Punjabi</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Social Studies">Social Studies</option>
+                        <option value="Computer Science">Computer Science</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-semibold">Target Class Level</label>
+                      <select class="form-select" id="lessonClassLevel" required>
+                        <option value="" disabled selected>Select class...</option>
+                        <option value="Class 1">Class 1</option>
+                        <option value="Class 2">Class 2</option>
+                        <option value="Class 3">Class 3</option>
+                        <option value="Class 4">Class 4</option>
+                        <option value="Class 5">Class 5</option>
+                        <option value="Class 6">Class 6</option>
+                        <option value="Class 7">Class 7</option>
+                        <option value="Class 8">Class 8</option>
+                        <option value="Class 9">Class 9</option>
+                        <option value="Class 10">Class 10</option>
+                        <option value="Class 11">Class 11</option>
+                        <option value="Class 12">Class 12</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-semibold">Estimated Duration</label>
+                      <input type="text" class="form-control" id="lessonDuration" placeholder="e.g. 25 Mins" required>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Short Video Description (Bilingual English/Punjabi)</label>
+                    <textarea class="form-control" id="lessonDescription" rows="4" placeholder="Briefly specify learning goals, chapter indices, formulas, or homework problems assigned..." required></textarea>
+                  </div>
+
+                  <!-- Mode Selection -->
+                  <div class="mb-4">
+                    <label class="form-label small fw-semibold">Video Source Type</label>
+                    <div class="d-flex gap-4">
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="videoType" id="typeYoutube" value="youtube" checked>
+                        <label class="form-check-label small" for="typeYoutube">YouTube URL Reference Link</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="videoType" id="typeUpload" value="upload">
+                        <label class="form-check-label small" for="typeUpload">Upload Local Video File (MP4)</label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- YT INPUT -->
+                  <div class="mb-4" id="youtubeInputDiv">
+                    <label class="form-label small fw-semibold">YouTube Video URL</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light"><i class="fa-brands fa-youtube text-danger"></i></span>
+                      <input type="url" class="form-control" id="lessonVideoUrl" placeholder="https://www.youtube.com/watch?v=9WBy-8A7S_4">
+                    </div>
+                  </div>
+
+                  <!-- FILE UPLOADER -->
+                  <div class="mb-4 d-none" id="fileUploadDiv">
+                    <label class="form-label small fw-semibold">Select MP4 Video File</label>
+                    <div class="dropzone" id="videoDropzone">
+                      <i class="fa-solid fa-cloud-arrow-up text-secondary fs-1 mb-2"></i>
+                      <p class="small text-muted mb-1">Drag & drop your lecture file here, or click to browse files</p>
+                      <span class="x-small text-secondary">Only .mp4 formats supported. Max size: 100MB.</span>
+                      <input type="file" id="lessonVideoFile" class="d-none" accept="video/mp4">
+                    </div>
+                    <div class="mt-2 text-center text-info fw-bold d-none" id="selectedFileName">No file chosen</div>
+                  </div>
+
+                  <!-- PROGRESS BAR -->
+                  <div class="progress d-none mb-4" style="height: 10px;" id="uploadProgressDiv">
+                    <div class="progress-bar bg-info" role="progressbar" style="width: 0%;" id="uploadProgressBar"></div>
+                  </div>
+
+                  <button type="submit" class="btn btn-info text-white w-100 py-2_5 fw-bold" id="submitBtn">
+                    Publish Lesson Lecture <i class="fa-solid fa-circle-check ms-1"></i>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE = window.location.origin + '/api';
+      const token = localStorage.getItem('token');
+      const userId = localStorage.getItem('userId');
+
+      if (!token) {
+        window.location.href = '/index.html';
+      }
+
+      // Pre-fill Name & Subject
+      const instructorName = localStorage.getItem('userName') || 'Teacher';
+      document.getElementById('avatarInitial').innerText = instructorName.charAt(0).toUpperCase();
+
+      async function loadProfile() {
+        try {
+          const res = await fetch(`${API_BASE}/auth/profile/${userId}`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (data.success && data.profile) {
+            document.getElementById('instructorSubjectDisplay').innerText = data.profile.subject || 'Expert Educator';
+          }
+        } catch(e) {}
+      }
+      loadProfile();
+
+      // UI Toggles
+      const typeYoutube = document.getElementById('typeYoutube');
+      const typeUpload = document.getElementById('typeUpload');
+      const youtubeInputDiv = document.getElementById('youtubeInputDiv');
+      const fileUploadDiv = document.getElementById('fileUploadDiv');
+
+      typeYoutube.addEventListener('change', () => {
+        youtubeInputDiv.classList.remove('d-none');
+        fileUploadDiv.classList.add('d-none');
+      });
+
+      typeUpload.addEventListener('change', () => {
+        youtubeInputDiv.classList.add('d-none');
+        fileUploadDiv.classList.remove('d-none');
+      });
+
+      // Dropzone trigger
+      const videoDropzone = document.getElementById('videoDropzone');
+      const videoInput = document.getElementById('lessonVideoFile');
+      const selectedFileName = document.getElementById('selectedFileName');
+
+      videoDropzone.addEventListener('click', () => videoInput.click());
+      videoInput.addEventListener('change', () => {
+        if (videoInput.files.length > 0) {
+          selectedFileName.innerText = `Selected File: ${videoInput.files[0].name}`;
+          selectedFileName.classList.remove('d-none');
+        } else {
+          selectedFileName.classList.add('d-none');
+        }
+      });
+
+      // Drag and drop events
+      videoDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        videoDropzone.style.borderColor = '#00bcd4';
+      });
+      videoDropzone.addEventListener('dragleave', () => {
+        videoDropzone.style.borderColor = '#cbd5e0';
+      });
+      videoDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        videoDropzone.style.borderColor = '#cbd5e0';
+        if (e.dataTransfer.files.length > 0) {
+          videoInput.files = e.dataTransfer.files;
+          selectedFileName.innerText = `Selected File: ${videoInput.files[0].name}`;
+          selectedFileName.classList.remove('d-none');
+        }
+      });
+
+      // Form submit Handler (XHR with Progress Bar)
+      document.getElementById('uploadLessonForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const alertDiv = document.getElementById('uploadAlert');
+        const progressDiv = document.getElementById('uploadProgressDiv');
+        const progressBar = document.getElementById('uploadProgressBar');
+        const submitBtn = document.getElementById('submitBtn');
+
+        alertDiv.className = 'alert d-none';
+        
+        // Prepare payload
+        const formData = new FormData();
+        formData.append('title', document.getElementById('lessonTitle').value);
+        formData.append('category', document.getElementById('lessonCategory').value);
+        formData.append('subject', document.getElementById('lessonSubject').value);
+        formData.append('classLevel', document.getElementById('lessonClassLevel').value);
+        formData.append('duration', document.getElementById('lessonDuration').value);
+        formData.append('description', document.getElementById('lessonDescription').value);
+        formData.append('instructorName', instructorName);
+
+        const isYoutube = typeYoutube.checked;
+        if (isYoutube) {
+          const ytUrl = document.getElementById('lessonVideoUrl').value;
+          if (!ytUrl) {
+            alertDiv.innerText = 'Please provide a valid YouTube reference link!';
+            alertDiv.className = 'alert alert-danger d-block';
+            return;
+          }
+          formData.append('videoUrl', ytUrl);
+        } else {
+          if (videoInput.files.length === 0) {
+            alertDiv.innerText = 'Please drag & drop or choose an MP4 video file!';
+            alertDiv.className = 'alert alert-danger d-block';
+            return;
+          }
+          formData.append('video', videoInput.files[0]);
+        }
+
+        // Show progress UI and disable submit
+        progressDiv.classList.remove('d-none');
+        progressBar.style.width = '0%';
+        submitBtn.disabled = true;
+
+        // Perform XHR Request
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', `${API_BASE}/lessons`, true);
+        xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+
+        xhr.upload.addEventListener('progress', (event) => {
+          if (event.lengthComputable) {
+            const percent = Math.round((event.loaded / event.total) * 100);
+            progressBar.style.width = `${percent}%`;
+            progressBar.innerText = `${percent}% Uploaded`;
+          }
+        });
+
+        xhr.onload = () => {
+          submitBtn.disabled = false;
+          progressDiv.classList.add('d-none');
+          
+          let response = {};
+          try {
+            response = JSON.parse(xhr.responseText);
+          } catch(e) {}
+
+          if (xhr.status === 200 || xhr.status === 201) {
+            if (response.success) {
+              alertDiv.innerText = 'Video lecture uploaded and published successfully!';
+              alertDiv.className = 'alert alert-success d-block';
+              document.getElementById('uploadLessonForm').reset();
+              selectedFileName.classList.add('d-none');
+              setTimeout(() => {
+                window.location.href = 'Instructor.html';
+              }, 1200);
+            } else {
+              alertDiv.innerText = response.message || 'Validation error.';
+              alertDiv.className = 'alert alert-danger d-block';
+            }
+          } else {
+            alertDiv.innerText = response.message || 'Server returned an error.';
+            alertDiv.className = 'alert alert-danger d-block';
+          }
+        };
+
+        xhr.onerror = () => {
+          submitBtn.disabled = false;
+          progressDiv.classList.add('d-none');
+          alertDiv.innerText = 'Network error during uploader.';
+          alertDiv.className = 'alert alert-danger d-block';
+        };
+
+        xhr.send(formData);
+      });
+
+      // Logout handler
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.clear();
+        window.location.href = '/index.html';
+      });
+    </script>
+  </body>
+</html>

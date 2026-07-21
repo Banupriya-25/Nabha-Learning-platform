@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nabha School LMS - Smart Education Initiative</title>
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary-cyan: #00bcd4;
+        --primary-cyan-hover: #0097a7;
+        --accent-brown: #AC7F5E;
+        --accent-brown-hover: #8e6547;
+        --dark-bg: #1a1a1a;
+        --light-bg: #f8f9fa;
+        --font-sans: 'Inter', sans-serif;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        color: #333333;
+        background-color: var(--light-bg);
+      }
+
+      /* Navigation Styling */
+      .navbar {
+        background-color: #ffffff;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        padding: 15px 0;
+      }
+      .navbar-brand {
+        font-weight: 700;
+        color: #212529;
+      }
+      .navbar-brand span {
+        color: var(--primary-cyan);
+      }
+      .nav-link {
+        font-weight: 500;
+        color: #495057;
+        transition: color 0.2s;
+      }
+      .nav-link:hover {
+        color: var(--primary-cyan);
+      }
+      .btn-primary-custom {
+        background-color: var(--primary-cyan);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 8px 20px;
+        border-radius: 6px;
+        transition: background-color 0.2s;
+      }
+      .btn-primary-custom:hover {
+        background-color: var(--primary-cyan-hover);
+        color: white;
+      }
+      .btn-accent-custom {
+        background-color: var(--accent-brown);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 8px 20px;
+        border-radius: 6px;
+        transition: background-color 0.2s;
+      }
+      .btn-accent-custom:hover {
+        background-color: var(--accent-brown-hover);
+        color: white;
+      }
+
+      /* Hero Section */
+      .hero-section {
+        background: linear-gradient(135deg, rgba(0, 188, 212, 0.1) 0%, rgba(172, 127, 94, 0.1) 100%), #ffffff;
+        padding: 100px 0 80px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-title {
+        font-weight: 800;
+        font-size: 3rem;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+      .hero-title span {
+        color: var(--primary-cyan);
+      }
+      .hero-subtitle {
+        font-size: 1.15rem;
+        color: #6c757d;
+        margin-bottom: 30px;
+        line-height: 1.6;
+      }
+
+      /* Features/Benefits Cards */
+      .feature-card {
+        background: white;
+        border: none;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        transition: transform 0.3s, box-shadow 0.3s;
+        height: 100%;
+      }
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      }
+      .feature-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: rgba(0, 188, 212, 0.1);
+        color: var(--primary-cyan);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+      }
+
+      /* Programs */
+      .program-card {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        background: #ffffff;
+        transition: transform 0.3s;
+      }
+      .program-card:hover {
+        transform: translateY(-5px);
+      }
+      .program-header {
+        background-color: var(--accent-brown);
+        color: white;
+        padding: 25px;
+        text-align: center;
+      }
+      .program-header.high-school {
+        background-color: var(--primary-cyan);
+      }
+
+      /* Stats Banner */
+      .stats-banner {
+        background-color: #212529;
+        color: white;
+        padding: 60px 0;
+      }
+      .stat-number {
+        font-size: 2.8rem;
+        font-weight: 800;
+        color: var(--primary-cyan);
+      }
+
+      /* Testimonials */
+      .testimonial-card {
+        background: white;
+        border: none;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        margin: 15px 0;
+      }
+
+      /* CTA */
+      .cta-section {
+        background: linear-gradient(rgba(172, 127, 94, 0.9), rgba(172, 127, 94, 0.9)), url('https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80') center center;
+        background-size: cover;
+        color: white;
+        padding: 80px 0;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #1a1a1a;
+        color: #adb5bd;
+        padding: 50px 0 20px 0;
+      }
+      footer h5 {
+        color: white;
+        font-weight: 700;
+      }
+      footer a {
+        color: #adb5bd;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      footer a:hover {
+        color: var(--primary-cyan);
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <i class="fa-solid fa-graduation-cap me-2 text-info"></i><span>Nabha School</span> LMS
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item"><a class="nav-link px-3" href="#features">Benefits</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#programs">Programs</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#recruit">Join as Instructor</a></li>
+            <li class="nav-item ms-2">
+              <button class="btn btn-outline-dark me-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                <i class="fa-solid fa-right-to-bracket me-1"></i> Login
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#signupModal">
+                <i class="fa-solid fa-user-plus me-1"></i> Register
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <span class="badge bg-info text-dark mb-3 px-3 py-2 fw-semibold">
+              <i class="fa-solid fa-sparkles me-1"></i> Nabha Smart Education Initiative
+            </span>
+            <h1 class="hero-title">Digital Learning for Students of <span>Nabha, Punjab</span></h1>
+            <p class="hero-subtitle">
+              Delivering top-tier bilingual PSEB curriculum to students of Nabha, Punjab. Experience rich dynamic content, regular video courses, online doubts, and structured quizzes at your fingertips.
+            </p>
+            <div class="d-flex gap-3">
+              <button class="btn btn-primary-custom btn-lg px-4" data-bs-toggle="modal" data-bs-target="#signupModal">
+                <i class="fa-solid fa-rocket me-2"></i> Get Started
+              </button>
+              <button class="btn btn-accent-custom btn-lg px-4" data-bs-toggle="modal" data-bs-target="#loginModal">
+                <i class="fa-solid fa-book-open me-2"></i> Explore Courses
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Rural Digital Education" class="img-fluid rounded-4 shadow-lg">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="features" class="py-5">
+      <div class="container py-4">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">Why Nabha School Platform?</h2>
+          <p class="text-muted col-md-8 mx-auto">Designed specifically for local students, balancing native understanding with global-grade digital tools.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-3">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+              <h5 class="fw-bold">PSEB Curriculum</h5>
+              <p class="text-muted small">Aligned directly with the Punjab School Education Board syllabus for Classes 1 to 12.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fa-solid fa-language"></i></div>
+              <h5 class="fw-bold">Bilingual Interface</h5>
+              <p class="text-muted small">Seamless explanations provided in dual languages—Punjabi and English—for optimal clarity.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fa-solid fa-list-check"></i></div>
+              <h5 class="fw-bold">Bite-sized Quizzes</h5>
+              <p class="text-muted small">Gamified interactive multiple choice quizzes designed to validate understanding instantly.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <h5 class="fw-bold">Progress Tracking</h5>
+              <p class="text-muted small">Continuous study dashboards for parents and students to monitor grade progress and scores.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Programs -->
+    <section id="programs" class="py-5 bg-white">
+      <div class="container py-4">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">Our Academic Divisions</h2>
+          <p class="text-muted col-md-8 mx-auto">Structured curriculum curated for primary, middle, and senior high school students.</p>
+        </div>
+        <div class="row g-4">
+          <!-- Primary -->
+          <div class="col-md-4">
+            <div class="program-card">
+              <div class="program-header">
+                <i class="fa-solid fa-child-reaching fa-3x mb-3"></i>
+                <h4 class="fw-bold mb-0">Primary School</h4>
+                <p class="small mb-0">Classes 1 - 5</p>
+              </div>
+              <div class="p-4">
+                <ul class="list-unstyled mb-4">
+                  <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i> Foundation Math & Numbers</li>
+                  <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i> Storytelling & Language Skills</li>
+                  <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i> Basic Environmental Studies</li>
+                </ul>
+                <button class="btn btn-outline-dark w-full d-block btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">Explore Primary Core</button>
+              </div>
+            </div>
+          </div>
+          <!-- Middle -->
+          <div class="col-md-4">
+            <div class="program-card">
+              <div class="program-header" style="background-color: var(--accent-brown-hover);">
+                <i class="fa-solid fa-school fa-3x mb-3"></i>
+                <h4 class="fw-bold mb-0">Middle School</h4>
+                <p class="small mb-0">Classes 6 - 8</p>
+              </div>
+              <div class="p-4">
+                <ul class="list-unstyled mb-4">
+                  <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i> Algebra & Geometry Basics</li>
+                  <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i> Social Science & Local Geography</li>
+                  <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i> General Science Experiments</li>
+                </ul>
+                <button class="btn btn-outline-dark w-full d-block btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">Explore Middle Core</button>
+              </div>
+            </div>
+          </div>
+          <!-- High -->
+          <div class="col-md-4">
+            <div class="program-card">
+              <div class="program-header high-school">
+                <i class="fa-solid fa-book-bookmark fa-3x mb-3"></i>
+                <h4 class="fw-bold mb-0">High School</h4>
+                <p class="small mb-0">Classes 9 - 12</p>
+              </div>
+              <div class="p-4">
+                <ul class="list-unstyled mb-4">
+                  <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i> Specialized Physics, Chemistry, Biology</li>
+                  <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i> Advanced Mathematics & Calculus</li>
+                  <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i> ICT & Computer Science Essentials</li>
+                </ul>
+                <button class="btn btn-outline-dark w-full d-block btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">Explore High Core</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-banner">
+      <div class="container">
+        <div class="row text-center g-4">
+          <div class="col-md-3">
+            <div class="stat-number">842+</div>
+            <div class="text-white-50">Active Students</div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-number">38+</div>
+            <div class="text-white-50">Expert Educators</div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-number">60+</div>
+            <div class="text-white-50">Interactive Lessons</div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-number">98%</div>
+            <div class="text-white-50">Pass Rate Assurance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5">
+      <div class="container py-4">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">What Nabha's Community Says</h2>
+          <p class="text-muted col-md-8 mx-auto">Feedback from our beloved students, parents, and teachers.</p>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <p class="mb-3 text-secondary italic">"The Punjabi explanation for Algebra is amazing! My son used to dread Maths, but now he takes his daily quizzes happily."</p>
+              <div class="d-flex align-items-center">
+                <div class="bg-info text-dark rounded-circle d-flex align-items-center justify-content-center me-3" style="width:45px; height:45px; font-weight:700;">HS</div>
+                <div>
+                  <h6 class="mb-0 fw-bold">Harpreet Singh</h6>
+                  <p class="text-muted small mb-0">Parent, Nabha</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <p class="mb-3 text-secondary italic">"Having the LMS helps me track who needs urgent help. The doubts forum allows rural students to connect with me directly."</p>
+              <div class="d-flex align-items-center">
+                <div class="bg-info text-dark rounded-circle d-flex align-items-center justify-content-center me-3" style="width:45px; height:45px; font-weight:700;">RS</div>
+                <div>
+                  <h6 class="mb-0 fw-bold">Ms. Ritu Sharma</h6>
+                  <p class="text-muted small mb-0">Science Teacher</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <p class="mb-3 text-secondary italic">"Downloading notes on my smartphone is super easy. I can revise for my PSEB board exams even when the power is out."</p>
+              <div class="d-flex align-items-center">
+                <div class="bg-info text-dark rounded-circle d-flex align-items-center justify-content-center me-3" style="width:45px; height:45px; font-weight:700;">G</div>
+                <div>
+                  <h6 class="mb-0 fw-bold">Gurpreet Kaur</h6>
+                  <p class="text-muted small mb-0">Class 10 Student</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instructor Recruitment CTA -->
+    <section id="recruit" class="cta-section">
+      <div class="container text-center">
+        <h2 class="fw-bold mb-3">Join Nabha Smart Education Initiative</h2>
+        <p class="col-md-8 mx-auto mb-4 fs-5 text-white-50">Are you an expert educator? Create lessons, write quizzes, and guide the next generation of rural scholars in Punjab.</p>
+        <button class="btn btn-primary-custom btn-lg px-5" data-bs-toggle="modal" data-bs-target="#signupModal">
+          <i class="fa-solid fa-chalkboard-user me-2"></i> Apply as Instructor
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="row g-4 mb-4">
+          <div class="col-lg-4">
+            <h5 class="mb-3"><i class="fa-solid fa-graduation-cap text-info me-2"></i>Nabha School LMS</h5>
+            <p class="small text-white-50">An interactive learning initiative bringing technological parity to the youth of rural Punjab, India.</p>
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-light btn-sm rounded-circle" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a class="btn btn-outline-light btn-sm rounded-circle" href="#"><i class="fa-brands fa-twitter"></i></a>
+              <a class="btn btn-outline-light btn-sm rounded-circle" href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="#features">Platform Benefits</a></li>
+              <li class="mb-2"><a href="#programs">Academic Divisions</a></li>
+              <li class="mb-2"><a href="#recruit">Careers & Educators</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="mb-3">Contact Support</h5>
+            <ul class="list-unstyled text-white-50 small">
+              <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-info"></i> info@nabhaschool.edu.in</li>
+              <li class="mb-2"><i class="fa-solid fa-phone me-2 text-info"></i> +91 1765 224488</li>
+              <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-info"></i> Patiala Gate, Nabha, Punjab - 147201</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center text-white-50 small">
+          <p class="mb-0">&copy; 2026 Nabha School LMS. Developed for Nabha Smart Education Initiative. Admin Login: admin@nabha.edu.in</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-header bg-dark text-white border-0 py-3">
+            <h5 class="modal-title fw-bold"><i class="fa-solid fa-right-to-bracket me-2 text-info"></i>Sign In</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-4">
+            <div id="loginAlert" class="alert alert-danger d-none"></div>
+            <form id="loginForm">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-envelope text-muted"></i></span>
+                  <input type="email" class="form-control border-start-0 bg-light" id="loginEmail" required placeholder="name@example.com">
+                </div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between">
+                  <label class="form-label small fw-semibold">Password</label>
+                  <a href="#" class="small text-info text-decoration-none" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" data-bs-dismiss="modal">Forgot Password?</a>
+                </div>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-lock text-muted"></i></span>
+                  <input type="password" class="form-control border-start-0 bg-light" id="loginPassword" required placeholder="••••••••">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary-custom w-100 py-2 fw-semibold mt-2">
+                <span id="loginBtnText">Sign In</span>
+                <span id="loginSpinner" class="spinner-border spinner-border-sm d-none"></span>
+              </button>
+            </form>
+
+            <div class="position-relative my-4 text-center">
+              <hr class="my-0">
+              <span class="position-absolute top-50 start-50 translate-middle px-3 bg-white text-muted small">OR</span>
+            </div>
+
+            <button type="button" class="btn btn-outline-dark w-100 py-2 d-flex align-items-center justify-content-center">
+              <img src="https://img.icons8.com/color/16/000000/google-logo.png" class="me-2" alt="Google"> Sign In with Google
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNUP MODAL -->
+    <div class="modal fade" id="signupModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-header bg-dark text-white border-0 py-3">
+            <h5 class="modal-title fw-bold"><i class="fa-solid fa-user-plus me-2 text-info"></i>Create Account</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-4">
+            <div id="signupAlert" class="alert alert-danger d-none"></div>
+            <div id="signupSuccessAlert" class="alert alert-success d-none"></div>
+            <form id="signupForm">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Full Name</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-user text-muted"></i></span>
+                  <input type="text" class="form-control border-start-0 bg-light" id="signupName" required placeholder="Harmanpreet Singh">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-envelope text-muted"></i></span>
+                  <input type="email" class="form-control border-start-0 bg-light" id="signupEmail" required placeholder="student@nabha.edu.in">
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col">
+                  <label class="form-label small fw-semibold">Password</label>
+                  <input type="password" class="form-control bg-light" id="signupPassword" required placeholder="••••••••" minlength="6">
+                </div>
+                <div class="col">
+                  <label class="form-label small fw-semibold">Confirm Password</label>
+                  <input type="password" class="form-control bg-light" id="signupConfirmPassword" required placeholder="••••••••" minlength="6">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Role Designation</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-id-card text-muted"></i></span>
+                  <select class="form-select border-start-0 bg-light" id="signupRole" required>
+                    <option value="" disabled selected>Choose your role...</option>
+                    <option value="student">Student (ਸਿੱਖਣ ਵਾਲਾ)</option>
+                    <option value="instructor">Instructor (ਅਧਿਆਪਕ)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary-custom w-100 py-2 fw-semibold mt-2">
+                <span id="signupBtnText">Register Now</span>
+                <span id="signupSpinner" class="spinner-border spinner-border-sm d-none"></span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORGOT PASSWORD MODAL -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-header bg-dark text-white border-0 py-3">
+            <h5 class="modal-title fw-bold"><i class="fa-solid fa-key me-2 text-info"></i>Reset Password</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-4">
+            <div id="forgotAlert" class="alert alert-danger d-none"></div>
+            <div id="forgotSuccess" class="alert alert-success d-none"></div>
+            <form id="forgotForm">
+              <p class="small text-muted mb-3">Enter your registered email below, and we will send you a secure link to reset your password.</p>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Registered Email</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-envelope text-muted"></i></span>
+                  <input type="email" class="form-control border-start-0 bg-light" id="forgotEmail" required placeholder="yourname@gmail.com">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary-custom w-100 py-2 fw-semibold mt-1">Send Reset Link</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Vanilla Javascript Authentication Logic -->
+    <script>
+      const API_BASE = window.location.origin + '/api';
+
+      // --- LOGIN FORM SUBMIT ---
+      const loginForm = document.getElementById('loginForm');
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        const alertDiv = document.getElementById('loginAlert');
+        const btnText = document.getElementById('loginBtnText');
+        const spinner = document.getElementById('loginSpinner');
+
+        alertDiv.classList.add('d-none');
+        btnText.classList.add('d-none');
+        spinner.classList.remove('d-none');
+
+        try {
+          const res = await fetch(`${API_BASE}/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password }),
+          });
+
+          const data = await res.json();
+          if (!data.success) {
+            throw new Error(data.message || 'Invalid Credentials');
+          }
+
+          // Store authentication payloads
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('userId', data.userId);
+          localStorage.setItem('userRole', data.role);
+          localStorage.setItem('userName', data.name);
+          localStorage.setItem('userEmail', data.email);
+          localStorage.setItem('profileCompleted', data.profileCompleted);
+
+          // Handle routing based on role and profile completion status
+          setTimeout(() => {
+            if (data.role === 'admin') {
+              window.location.href = '/Admin/index.html';
+            } else if (data.role === 'instructor') {
+              if (data.profileCompleted === false) {
+                window.location.href = '/Instructor/profileSetup.html';
+              } else {
+                window.location.href = '/Instructor/Instructor.html';
+              }
+            } else {
+              // student
+              if (data.profileCompleted === false) {
+                window.location.href = '/Student/profile-setup.html';
+              } else {
+                window.location.href = '/Student/home.html';
+              }
+            }
+          }, 600);
+
+        } catch (err) {
+          alertDiv.innerText = err.message;
+          alertDiv.classList.remove('d-none');
+          btnText.classList.remove('d-none');
+          spinner.classList.add('d-none');
+        }
+      });
+
+      // --- SIGNUP FORM SUBMIT ---
+      const signupForm = document.getElementById('signupForm');
+      signupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('signupName').value;
+        const email = document.getElementById('signupEmail').value;
+        const password = document.getElementById('signupPassword').value;
+        const confirmPassword = document.getElementById('signupConfirmPassword').value;
+        const role = document.getElementById('signupRole').value;
+        const alertDiv = document.getElementById('signupAlert');
+        const successDiv = document.getElementById('signupSuccessAlert');
+        const btnText = document.getElementById('signupBtnText');
+        const spinner = document.getElementById('signupSpinner');
+
+        alertDiv.classList.add('d-none');
+        successDiv.classList.add('d-none');
+
+        if (password !== confirmPassword) {
+          alertDiv.innerText = 'Passwords do not match!';
+          alertDiv.classList.remove('d-none');
+          return;
+        }
+
+        btnText.classList.add('d-none');
+        spinner.classList.remove('d-none');
+
+        try {
+          const res = await fetch(`${API_BASE}/auth/signup`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password, role }),
+          });
+
+          const data = await res.json();
+          if (!data.success) {
+            throw new Error(data.message || 'Registration failed');
+          }
+
+          successDiv.innerHTML = '<strong>Registration successful!</strong> Your account is pending administrator approval. You will be able to sign in once the administrator approves your request.';
+          successDiv.classList.remove('d-none');
+          signupForm.reset();
+          
+          // Switch to login modal after a short delay to let them read the notice
+          setTimeout(() => {
+            const signupModal = bootstrap.Modal.getInstance(document.getElementById('signupModal'));
+            if (signupModal) signupModal.hide();
+            const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+            loginModal.show();
+          }, 4500);
+
+        } catch (err) {
+          alertDiv.innerText = err.message;
+          alertDiv.classList.remove('d-none');
+        } finally {
+          btnText.classList.remove('d-none');
+          spinner.classList.add('d-none');
+        }
+      });
+
+      // --- FORGOT PASSWORD FORM ---
+      const forgotForm = document.getElementById('forgotForm');
+      forgotForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('forgotEmail').value;
+        const alertDiv = document.getElementById('forgotAlert');
+        const successDiv = document.getElementById('forgotSuccess');
+
+        alertDiv.classList.add('d-none');
+        successDiv.classList.add('d-none');
+
+        try {
+          const res = await fetch(`${API_BASE}/auth/forgot-password`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email }),
+          });
+
+          const data = await res.json();
+          if (!data.success) {
+            throw new Error(data.message || 'Error executing request');
+          }
+
+          successDiv.innerText = 'Password reset link sent to your email!';
+          successDiv.classList.remove('d-none');
+          forgotForm.reset();
+        } catch (err) {
+          alertDiv.innerText = err.message;
+          alertDiv.classList.remove('d-none');
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Nabha School LMS",
+  "description": "A complete, full-stack Learning Management System (LMS) for Nabha School, Punjab, India, featuring role-based dashboards for Students, Instructors, and Admins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

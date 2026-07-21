@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses - Nabha School LMS</title>
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+      :root {
+        --primary-cyan: #00bcd4;
+        --accent-brown: #AC7F5E;
+        --sidebar-width: 250px;
+      }
+      body {
+        background-color: #f4f6f9;
+        font-family: 'Inter', sans-serif;
+      }
+      .wrapper {
+        display: flex;
+        width: 100%;
+      }
+      #sidebar {
+        min-width: var(--sidebar-width);
+        max-width: var(--sidebar-width);
+        background: #1e2229;
+        color: #fff;
+        min-height: 100vh;
+        z-index: 999;
+      }
+      #sidebar ul.components {
+        padding: 20px 0;
+      }
+      #sidebar ul li a {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        color: #a3afc2;
+        text-decoration: none;
+        border-left: 3px solid transparent;
+      }
+      #sidebar ul li a:hover, #sidebar ul li.active > a {
+        color: #fff;
+        background: #282e38;
+        border-left-color: var(--primary-cyan);
+      }
+      #content {
+        width: 100%;
+        min-height: 100vh;
+      }
+      .navbar-custom {
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        padding: 15px 30px;
+      }
+      .class-btn {
+        border-radius: 20px;
+        font-weight: 600;
+        padding: 6px 16px;
+        font-size: 0.85rem;
+        border: 1px solid #dee2e6;
+        background-color: #fff;
+        color: #495057;
+        transition: all 0.2s;
+      }
+      .class-btn.active, .class-btn:hover {
+        background-color: var(--primary-cyan);
+        color: #fff;
+        border-color: var(--primary-cyan);
+      }
+      .course-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        overflow: hidden;
+        transition: transform 0.2s;
+        background: #fff;
+        height: 100%;
+      }
+      .course-card:hover {
+        transform: translateY(-5px);
+      }
+      .thumbnail-container {
+        position: relative;
+        height: 160px;
+        background-color: #000;
+        overflow: hidden;
+      }
+      .thumbnail-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.85;
+      }
+      .play-badge {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 2.5rem;
+        color: white;
+        opacity: 0.9;
+        transition: transform 0.2s;
+      }
+      .course-card:hover .play-badge {
+        transform: translate(-50%, -50%) scale(1.15);
+      }
+      .subject-tag {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background-color: var(--accent-brown);
+        color: white;
+        padding: 3px 8px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="wrapper">
+      <!-- SIDEBAR -->
+      <nav id="sidebar">
+        <div class="sidebar-header p-4" style="background: #15181d; border-bottom: 1px solid #2b313a;">
+          <h5 class="fw-bold mb-0 text-white"><i class="fa-solid fa-graduation-cap text-info me-2"></i>Nabha School</h5>
+          <span class="text-muted small">Student Portal</span>
+        </div>
+
+        <ul class="list-unstyled components">
+          <li>
+            <a href="home.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+          </li>
+          <li class="active">
+            <a href="Courses.html"><i class="fa-solid fa-book-open"></i> Courses</a>
+          </li>
+          <li>
+            <a href="ContentHub.html"><i class="fa-solid fa-file-pdf"></i> Content Hub</a>
+          </li>
+          <li>
+            <a href="Assessments.html"><i class="fa-solid fa-list-check"></i> Assessments</a>
+          </li>
+          <li>
+            <a href="Analytics.html"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+          </li>
+          <li>
+            <a href="HelpDesk.html"><i class="fa-solid fa-headset"></i> Help Desk</a>
+          </li>
+          <li>
+            <a href="Profile.html"><i class="fa-solid fa-user-circle"></i> Profile</a>
+          </li>
+          <li>
+            <a href="Notification.html"><i class="fa-solid fa-bell"></i> Notifications</a>
+          </li>
+          <li class="mt-4">
+            <a href="#" id="logoutBtn" class="text-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- MAIN CONTENT -->
+      <div id="content">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-custom">
+          <div class="container-fluid p-0">
+            <h4 class="fw-bold mb-0 text-dark">Course Hub & Lectures</h4>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+              <span class="badge bg-info text-dark" id="currentClassDisplay">Class 10</span>
+              <div class="bg-info text-dark rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 35px; height: 35px;" id="avatarInitial">S</div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="container-fluid p-4">
+          <!-- Intro -->
+          <div class="mb-4">
+            <h5 class="fw-bold text-dark mb-1">PSEB Syllabus Selector</h5>
+            <p class="text-muted small">Filter learning modules by Class levels. Toggle Class 1 to 12 to see Punjabi & English lectures.</p>
+          </div>
+
+          <!-- Class Selection Row -->
+          <div class="d-flex flex-wrap gap-2 mb-4" id="classSelectorContainer">
+            <!-- Dynamically generated buttons for Class 1 - 12 -->
+          </div>
+
+          <!-- Dynamic Courses List -->
+          <div class="row g-4" id="coursesGrid">
+            <!-- Course cards injected here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO PLAYER MODAL -->
+    <div class="modal fade" id="videoPlayerModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-0">
+          <div class="modal-header border-0 py-3">
+            <h5 class="modal-title fw-bold text-truncate" id="videoModalTitle">Video Lesson</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" id="closeVideoBtn"></button>
+          </div>
+          <div class="modal-body p-0">
+            <div class="ratio ratio-16x9">
+              <iframe id="videoIframe" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              <video id="localVideoPlayer" controls class="d-none w-100" src=""></video>
+            </div>
+            <div class="p-3">
+              <span class="badge bg-info text-dark mb-2" id="videoModalSubject">Subject</span>
+              <p id="videoModalDesc" class="text-white-50 small mb-0"></p>
+              <div class="mt-3 text-end">
+                <span class="small text-muted" id="videoModalInstructor">Instructor: Ms. Verma</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE = window.location.origin + '/api';
+      const token = localStorage.getItem('token');
+      const userId = localStorage.getItem('userId');
+
+      if (!token) {
+        window.location.href = '/index.html';
+      }
+
+      // Populate Avatar Initial
+      const name = localStorage.getItem('userName') || 'S';
+      document.getElementById('avatarInitial').innerText = name.charAt(0).toUpperCase();
+
+      // Get Default Grade from profile or default to Class 10
+      let activeGrade = localStorage.getItem('userGrade') || 'Class 10';
+      document.getElementById('currentClassDisplay').innerText = activeGrade;
+
+      // 60+ PRE-POPULATED fallbacks representing classes 1-12
+      const fallbacks = [];
+      const subjects = ['Maths', 'Science', 'English', 'Punjabi', 'Hindi', 'Social Studies', 'Computer Science', 'Physics', 'Chemistry', 'Biology'];
+      const instructors = ['Ms. Sharma', 'Mr. Kapoor', 'Dr. Rao', 'Ms. Reddy', 'Ms. Verma'];
+      
+      const youtubeVideos = [
+        'https://www.youtube.com/embed/9WBy-8A7S_4', // Math basic
+        'https://www.youtube.com/embed/gIKPSTF6g4I', // English
+        'https://www.youtube.com/embed/RG_wA84LWeE', // Science basic
+        'https://www.youtube.com/embed/E-0t6g2vGrs', // Chemistry
+        'https://www.youtube.com/embed/k-p_FfXatv4', // General physics
+        'https://www.youtube.com/embed/Y0n58D-KWhc', // Punjabi tutorial
+      ];
+
+      // Populate 60 items (5 items per class level for Class 1 to Class 12)
+      for (let c = 1; c <= 12; c++) {
+        const classStr = `Class ${c}`;
+        const classSubjects = (c >= 9) ? ['Physics', 'Chemistry', 'Biology', 'Maths', 'Computer Science'] : 
+                              (c >= 6) ? ['Maths', 'Science', 'Social Studies', 'English', 'Punjabi'] : 
+                                         ['Maths', 'English', 'Punjabi', 'Hindi', 'Social Studies'];
+
+        classSubjects.forEach((sub, sIdx) => {
+          const ytUrl = youtubeVideos[sIdx % youtubeVideos.length];
+          const ytId = ytUrl.substring(ytUrl.lastIndexOf('/') + 1);
+          fallbacks.push({
+            _id: `fallback_${c}_${sIdx}`,
+            title: `${sub} - Chapter ${sIdx + 1}: fundamental concepts and PSEB formulas`,
+            subject: sub,
+            classLevel: classStr,
+            category: 'Core Curriculum',
+            duration: `${15 + (sIdx * 3)} Mins`,
+            description: `Bilingual (English/Punjabi) lecture structured strictly per the PSEB syllabus. Contains solved exercises and sample board questions for high scores.`,
+            videoUrl: ytUrl,
+            thumbnail: `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
+            instructorName: instructors[(c + sIdx) % instructors.length]
+          });
+        });
+      }
+
+      // Render Class Buttons
+      const selectorContainer = document.getElementById('classSelectorContainer');
+      for (let c = 1; c <= 12; c++) {
+        const classStr = `Class ${c}`;
+        const btn = document.createElement('button');
+        btn.className = `class-btn ${activeGrade === classStr ? 'active' : ''}`;
+        btn.innerText = `Class ${c}`;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeGrade = classStr;
+          document.getElementById('currentClassDisplay').innerText = classStr;
+          loadLessons();
+        });
+        selectorContainer.appendChild(btn);
+      }
+
+      // Load and Merge Lessons
+      async function loadLessons() {
+        const grid = document.getElementById('coursesGrid');
+        grid.innerHTML = `<div class="col-12 text-center my-5"><div class="spinner-border text-info"></div></div>`;
+
+        try {
+          // Fetch from DB
+          const res = await fetch(`${API_BASE}/lessons`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const data = await res.json();
+          let dbLessons = [];
+          if (data.success && data.lessons) {
+            dbLessons = data.lessons;
+          }
+
+          // Filter fallback lessons by active class level
+          const filteredFallbacks = fallbacks.filter(item => item.classLevel === activeGrade);
+
+          // Filter db lessons by active class level and format them
+          const filteredDb = dbLessons.filter(item => item.classLevel === activeGrade).map(item => {
+            return {
+              ...item,
+              thumbnail: item.videoUrl.endsWith('.mp4') || item.videoUrl.startsWith('/uploads/') ? 
+                         'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=80' : 
+                         `https://img.youtube.com/vi/${item.videoUrl.substring(item.videoUrl.lastIndexOf('/') + 1)}/hqdefault.jpg`
+            };
+          });
+
+          // Merge: DB lessons first, then pre-populated fallbacks
+          const merged = [...filteredDb, ...filteredFallbacks];
+
+          if (merged.length === 0) {
+            grid.innerHTML = `<div class="col-12 text-center text-muted py-5"><p>No lessons uploaded yet for ${activeGrade}.</p></div>`;
+            return;
+          }
+
+          grid.innerHTML = '';
+          merged.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'col-md-4';
+            
+            // Build card html
+            card.innerHTML = `
+              <div class="card course-card">
+                <div class="thumbnail-container">
+                  <img src="${item.thumbnail || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=80'}" alt="${item.title}">
+                  <span class="subject-tag">${item.subject}</span>
+                  <div class="play-badge"><i class="fa-regular fa-circle-play"></i></div>
+                </div>
+                <div class="card-body p-3">
+                  <h6 class="fw-bold text-dark text-truncate-2 mb-2" style="height: 40px; overflow: hidden;">${item.title}</h6>
+                  <p class="text-muted small text-truncate-2 mb-3" style="height: 36px; overflow: hidden;">${item.description}</p>
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="small text-secondary fw-semibold"><i class="fa-solid fa-chalkboard-user me-1"></i> ${item.instructorName || 'Ms. Sharma'}</span>
+                    <span class="small text-secondary fw-bold"><i class="fa-regular fa-clock me-1"></i> ${item.duration || '20 Mins'}</span>
+                  </div>
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <button class="btn btn-outline-info btn-sm w-100 fw-semibold py-1_5" onclick="viewLesson('${item._id}', '${item.videoUrl}', '${encodeURIComponent(item.title)}', '${encodeURIComponent(item.description)}', '${item.subject}', '${item.instructorName}')">
+                        <i class="fa-solid fa-play me-1"></i> View
+                      </button>
+                    </div>
+                    <div class="col-6">
+                      <button class="btn btn-outline-secondary btn-sm w-100 fw-semibold py-1_5" onclick="downloadLesson('${item._id}')">
+                        <i class="fa-solid fa-download me-1"></i> Download
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+
+        } catch (err) {
+          console.error(err);
+          grid.innerHTML = `<div class="col-12 text-center text-danger py-5"><p>Error connecting to servers.</p></div>`;
+        }
+      }
+
+      // View Lesson Video Player
+      window.viewLesson = function(id, url, title, desc, subject, instructor) {
+        document.getElementById('videoModalTitle').innerText = decodeURIComponent(title);
+        document.getElementById('videoModalDesc').innerText = decodeURIComponent(desc);
+        document.getElementById('videoModalSubject').innerText = subject;
+        document.getElementById('videoModalInstructor').innerText = `Instructor: ${instructor}`;
+
+        const iframe = document.getElementById('videoIframe');
+        const localPlayer = document.getElementById('localVideoPlayer');
+
+        // Check if local file path or YouTube link
+        if (url.startsWith('/uploads/') || url.endsWith('.mp4')) {
+          iframe.classList.add('d-none');
+          localPlayer.classList.remove('d-none');
+          localPlayer.src = url.startsWith('/') ? window.location.origin + url : url;
+          localPlayer.play();
+        } else {
+          localPlayer.classList.add('d-none');
+          iframe.classList.remove('d-none');
+          // Format YouTube embed if standard watch link was provided
+          let embedUrl = url;
+          if (url.includes('watch?v=')) {
+            const ytId = url.split('v=')[1].split('&')[0];
+            embedUrl = `https://www.youtube.com/embed/${ytId}`;
+          }
+          iframe.src = embedUrl;
+        }
+
+        const modal = new bootstrap.Modal(document.getElementById('videoPlayerModal'));
+        modal.show();
+
+        // Save learning log dynamically to trigger student study completion track
+        recordProgress(id);
+      };
+
+      // Close modal cleanup
+      document.getElementById('videoPlayerModal').addEventListener('hidden.bs.modal', () => {
+        document.getElementById('videoIframe').src = '';
+        const player = document.getElementById('localVideoPlayer');
+        player.pause();
+        player.src = '';
+      });
+
+      // Simulated blob downloading for video lessons
+      window.downloadLesson = function(id) {
+        alert('Downloading course lecture blob to local storage for offline viewing... Completed! Check your downloads.');
+        // Generate and download a mock text/blob representing the download
+        const blob = new Blob(["Nabha School Video Lesson content offline blob data."], { type: 'text/plain' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Nabha-Lesson-${id}.mov`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+
+      // Record Lesson completion progress
+      async function recordProgress(lessonId) {
+        try {
+          await fetch(`${API_BASE}/progress`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+              studentId: userId,
+              lessonId,
+              completionPercentage: 100,
+              score: 0
+            })
+          });
+        } catch (e) {
+          console.warn('Error syncing progress log:', e);
+        }
+      }
+
+      // Init loader
+      loadLessons();
+
+      // Logout handler
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.clear();
+        window.location.href = '/index.html';
+      });
+    </script>
+  </body>
+</html>

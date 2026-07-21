@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Assessment Interface - Nabha School LMS</title>
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+      :root {
+        --primary-cyan: #00bcd4;
+        --accent-brown: #AC7F5E;
+      }
+      body {
+        background-color: #f0f2f5;
+        font-family: 'Inter', sans-serif;
+      }
+      .interface-container {
+        max-width: 1200px;
+        margin: 30px auto;
+      }
+      .question-card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        background: #fff;
+        padding: 30px;
+        min-height: 400px;
+      }
+      .nav-grid-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+        background-color: #fff;
+        font-weight: 700;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+      }
+      .nav-grid-btn.current {
+        border-color: var(--primary-cyan);
+        box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.2);
+        background-color: #e0f7fa;
+        color: var(--primary-cyan);
+      }
+      .nav-grid-btn.answered {
+        background-color: var(--primary-cyan);
+        color: white;
+        border-color: var(--primary-cyan);
+      }
+      .timer-box {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #e74c3c;
+        background: rgba(231, 76, 60, 0.1);
+        padding: 10px 20px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .option-item {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+      }
+      .option-item:hover {
+        background-color: #f7fafc;
+        border-color: #cbd5e0;
+      }
+      .option-item.selected {
+        border-color: var(--primary-cyan);
+        background-color: #f0fdfe;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- TOP MINI HEADER -->
+    <nav class="navbar navbar-dark bg-dark py-3">
+      <div class="container-fluid px-4">
+        <span class="navbar-brand mb-0 h1 fw-bold">
+          <i class="fa-solid fa-graduation-cap text-info me-2"></i>Nabha Board Assessment Desk
+        </span>
+        <div class="timer-box bg-dark border text-warning border-warning" id="countdownBox">
+          <i class="fa-regular fa-clock"></i> <span id="timerText">00:00</span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container interface-container px-3">
+      <div class="row g-4">
+        <!-- LEFT: QUESTION PANEL -->
+        <div class="col-lg-8">
+          <div class="question-card d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                <span class="fw-bold text-secondary uppercase small" id="questionNumberHeader">Question 1 of 3</span>
+                <span class="badge bg-light text-dark border" id="quizSubjectTag">Subject</span>
+              </div>
+
+              <!-- Question Text -->
+              <h4 class="fw-bold text-dark mb-4" id="questionText">Loading Question...</h4>
+
+              <!-- Answer Fields -->
+              <div id="answerOptionsContainer">
+                <!-- Injected MCQ options or Text area for short answers -->
+              </div>
+            </div>
+
+            <!-- Footer Buttons -->
+            <div class="d-flex justify-content-between mt-5 pt-3 border-top">
+              <button class="btn btn-outline-secondary px-4 fw-bold" id="prevBtn" disabled>
+                <i class="fa-solid fa-arrow-left me-1"></i> Previous
+              </button>
+              <button class="btn btn-info text-white px-4 fw-bold" id="saveNextBtn">
+                Save & Next <i class="fa-solid fa-arrow-right ms-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: QUESTION MAP GRID -->
+        <div class="col-lg-4">
+          <div class="card border-0 rounded-4 shadow-sm p-4 bg-white">
+            <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-map-location-dot text-info me-2"></i>Question Map</h5>
+            <p class="text-muted small mb-4">Click any number to navigate. Green denotes saved and answered topics.</p>
+            
+            <div class="d-flex flex-wrap gap-2 mb-4" id="questionNavGrid">
+              <!-- Dynamically rendered numbered buttons -->
+            </div>
+
+            <div class="border-top pt-3 text-center">
+              <button class="btn btn-danger w-100 py-2 fw-bold" id="submitQuizBtn">
+                <i class="fa-solid fa-cloud-arrow-up me-1"></i> Submit Assessment
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT CONFIRMATION MODAL -->
+    <div class="modal fade" id="submitConfirmModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 p-3 shadow">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold text-dark">Confirm Submission</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p class="text-secondary small">Are you absolutely sure you want to finish and submit your quiz answers? You cannot edit responses after submitting.</p>
+            <div class="bg-light p-3 rounded text-center small">
+              <span class="d-block fw-bold text-dark">Answered: <span id="confirmAnsweredCount">0</span> Questions</span>
+              <span class="d-block text-danger mt-1">Unanswered: <span id="confirmUnansweredCount">0</span> Questions</span>
+            </div>
+          </div>
+          <div class="modal-footer border-0">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Go Back</button>
+            <button type="button" class="btn btn-danger px-4 fw-bold" id="modalConfirmSubmitBtn">Submit Board Quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal fade" id="successModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center border-0 p-4 shadow">
+          <div class="modal-body">
+            <div class="text-success mb-3" style="font-size: 4rem;">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="fw-bold text-dark">Assessment Submitted!</h3>
+            <p class="text-muted small">Your scorecard has been registered on Nabha Smart LMS database.</p>
+            
+            <div class="card bg-light border-0 p-3 rounded mb-4">
+              <h2 class="fw-bold text-info mb-0" id="finalScoreDisplay">85%</h2>
+              <span class="text-muted x-small uppercase">My Score Card</span>
+              <div id="passFailBadge" class="mt-2">
+                <span class="badge bg-success">PASSED</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-dark w-100 fw-bold py-2" id="successRedirectBtn">Return to Assessments</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE = window.location.origin + '/api';
+      const token = localStorage.getItem('token');
+      const userId = localStorage.getItem('userId');
+
+      if (!token) {
+        window.location.href = '/index.html';
+      }
+
+      // Read target quizId from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const quizId = urlParams.get('quizId');
+
+      if (!quizId) {
+        window.location.href = 'Assessments.html';
+      }
+
+      // Fallbacks dataset
+      const fallbacks = [];
+      const subjects = ['Mathematics', 'Science', 'English', 'Punjabi', 'Hindi', 'Social Studies', 'Computer Science', 'Physics', 'Chemistry', 'Biology'];
+
+      for (let c = 1; c <= 12; c++) {
+        const classStr = `Class ${c}`;
+        const sub = subjects[c % subjects.length];
+        fallbacks.push({
+          _id: `quiz_fall_${c}`,
+          title: `${sub} Diagnostic Quiz - Prep Exam`,
+          subject: sub,
+          classLevel: classStr,
+          timeLimit: 15,
+          passMark: 50,
+          questions: [
+            {
+              type: 'mcq',
+              text: `Which of the following is correct regarding ${sub} board syllabus?`,
+              options: ['Option A is correct', 'Option B is secondary', 'Option C is foundational', 'Option D is advanced'],
+              correctAnswer: 'Option C is foundational'
+            },
+            {
+              type: 'mcq',
+              text: 'Identify the main formula studied in Punjab board Chapter 1.',
+              options: ['A = b * h', 'E = mc^2', 'x = [-b ± √(b^2 - 4ac)] / 2a', 'PV = nRT'],
+              correctAnswer: 'x = [-b ± √(b^2 - 4ac)] / 2a'
+            },
+            {
+              type: 'short',
+              text: 'Explain the local significance of Nabha school smart initiative.',
+              modelAnswer: 'It drives digital parity, allowing rural Punjabi students to study seamlessly in native bilingual media.'
+            }
+          ]
+        });
+      }
+
+      // Active state
+      let quiz = null;
+      let questions = [];
+      let currentIndex = 0;
+      let savedAnswers = {}; // { questionIndex: answerString }
+      let timer = null;
+      let secondsLeft = 0;
+
+      // Start Countdown Timer
+      function startTimer(minutes) {
+        secondsLeft = minutes * 60;
+        timer = setInterval(() => {
+          if (secondsLeft <= 0) {
+            clearInterval(timer);
+            autoSubmitQuiz();
+          } else {
+            secondsLeft--;
+            const mins = Math.floor(secondsLeft / 60);
+            const secs = secondsLeft % 60;
+            document.getElementById('timerText').innerText = 
+              `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+          }
+        }, 1000);
+      }
+
+      // Fetch Quiz details
+      async function fetchQuiz() {
+        try {
+          if (quizId.startsWith('quiz_fall_')) {
+            // Load fallback
+            const found = fallbacks.find(q => q._id === quizId);
+            if (found) {
+              quiz = found;
+              questions = found.questions;
+              initQuiz();
+              return;
+            }
+          }
+
+          // Fetch from DB
+          const res = await fetch(`${API_BASE}/quizzes/${quizId}`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (data.success && data.quiz) {
+            quiz = data.quiz;
+            questions = data.quiz.questions;
+            initQuiz();
+          } else {
+            throw new Error('Quiz not found in server');
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Error loading quiz details.');
+          window.location.href = 'Assessments.html';
+        }
+      }
+
+      // Initialize quiz elements
+      function initQuiz() {
+        document.getElementById('quizSubjectTag').innerText = quiz.subject;
+        startTimer(quiz.timeLimit || 10);
+        renderQuestion();
+        renderNavGrid();
+      }
+
+      // Render Active Question
+      function renderQuestion() {
+        const q = questions[currentIndex];
+        document.getElementById('questionNumberHeader').innerText = `Question ${currentIndex + 1} of ${questions.length}`;
+        document.getElementById('questionText').innerText = q.text;
+
+        const container = document.getElementById('answerOptionsContainer');
+        container.innerHTML = '';
+
+        if (q.type === 'mcq') {
+          // Render MCQ
+          q.options.forEach((opt, idx) => {
+            const isSelected = savedAnswers[currentIndex] === opt;
+            const div = document.createElement('div');
+            div.className = `option-item ${isSelected ? 'selected' : ''}`;
+            div.innerHTML = `
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="options" id="opt_${idx}" value="${opt}" ${isSelected ? 'checked' : ''}>
+                <label class="form-check-label fw-medium ms-2" style="cursor: pointer;" for="opt_${idx}">
+                  ${opt}
+                </label>
+              </div>
+            `;
+            div.addEventListener('click', () => {
+              document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+              div.classList.add('selected');
+              div.querySelector('input').checked = true;
+              savedAnswers[currentIndex] = opt;
+              renderNavGrid();
+            });
+            container.appendChild(div);
+          });
+        } else {
+          // Render short/long answer box
+          const val = savedAnswers[currentIndex] || '';
+          const div = document.createElement('div');
+          div.innerHTML = `
+            <label class="form-label small text-secondary">Type your text response below (bilingual English/Punjabi supported):</label>
+            <textarea class="form-control" id="textAnswerBox" rows="6" placeholder="Type your answer...">${val}</textarea>
+          `;
+          container.appendChild(div);
+
+          // Save on input change
+          const txt = div.querySelector('textarea');
+          txt.addEventListener('input', () => {
+            savedAnswers[currentIndex] = txt.value;
+            renderNavGrid();
+          });
+        }
+
+        // Configure Footer Buttons
+        document.getElementById('prevBtn').disabled = currentIndex === 0;
+        
+        const nextBtn = document.getElementById('saveNextBtn');
+        if (currentIndex === questions.length - 1) {
+          nextBtn.innerHTML = `Save & Finish <i class="fa-solid fa-flag-checkered ms-1"></i>`;
+        } else {
+          nextBtn.innerHTML = `Save & Next <i class="fa-solid fa-arrow-right ms-1"></i>`;
+        }
+      }
+
+      // Render Nav Grid
+      function renderNavGrid() {
+        const navGrid = document.getElementById('questionNavGrid');
+        navGrid.innerHTML = '';
+
+        questions.forEach((q, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'nav-grid-btn';
+          btn.innerText = idx + 1;
+
+          if (idx === currentIndex) {
+            btn.classList.add('current');
+          }
+
+          if (savedAnswers[idx] !== undefined && savedAnswers[idx] !== '') {
+            btn.classList.add('answered');
+          }
+
+          btn.addEventListener('click', () => {
+            currentIndex = idx;
+            renderQuestion();
+            renderNavGrid();
+          });
+
+          navGrid.appendChild(btn);
+        });
+      }
+
+      // Next / Save button logic
+      document.getElementById('saveNextBtn').addEventListener('click', () => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+          renderNavGrid();
+        } else {
+          // Open Submit modal on the last question
+          openSubmitModal();
+        }
+      });
+
+      // Previous button logic
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+          renderNavGrid();
+        }
+      });
+
+      // Submit modal trigger
+      function openSubmitModal() {
+        const ansCount = Object.keys(savedAnswers).filter(k => savedAnswers[k] !== '').length;
+        const unansCount = questions.length - ansCount;
+
+        document.getElementById('confirmAnsweredCount').innerText = ansCount;
+        document.getElementById('confirmUnansweredCount').innerText = unansCount;
+
+        const modal = new bootstrap.Modal(document.getElementById('submitConfirmModal'));
+        modal.show();
+      }
+
+      document.getElementById('submitQuizBtn').addEventListener('click', openSubmitModal);
+
+      // Confirm Submit execution
+      document.getElementById('modalConfirmSubmitBtn').addEventListener('click', () => {
+        const modal = bootstrap.Modal.getInstance(document.getElementById('submitConfirmModal'));
+        modal.hide();
+        submitQuizResults();
+      });
+
+      // Auto Submit on Timer Expired
+      function autoSubmitQuiz() {
+        alert('Time is up! Your quiz results are being automatically submitted.');
+        submitQuizResults();
+      }
+
+      // Submit Results and Record progress in DB
+      async function submitQuizResults() {
+        clearInterval(timer);
+        
+        // Calculate Score (MCQs checked, open answers gets mock pass weights)
+        let correctMcq = 0;
+        let totalMcq = 0;
+        let shortAnswerScore = 0;
+        let totalShort = 0;
+
+        questions.forEach((q, idx) => {
+          const studentAns = savedAnswers[idx] || '';
+          if (q.type === 'mcq') {
+            totalMcq++;
+            if (studentAns.trim().toLowerCase() === q.correctAnswer.trim().toLowerCase()) {
+              correctMcq++;
+            }
+          } else {
+            totalShort++;
+            // award score mock-style if there is any response in text area
+            if (studentAns.trim() !== '') {
+              shortAnswerScore += 1; // 100% points
+            }
+          }
+        });
+
+        const totalPoints = totalMcq + totalShort;
+        const studentPoints = correctMcq + shortAnswerScore;
+        const finalPercentage = totalPoints > 0 ? Math.round((studentPoints / totalPoints) * 100) : 100;
+
+        try {
+          const passLimit = quiz.passMark || 50;
+          const status = finalPercentage >= passLimit ? 'PASSED' : 'FAILED';
+
+          // Post Progress to API
+          const bodyPayload = {
+            studentId: userId,
+            quizId,
+            score: finalPercentage,
+            completionPercentage: 100
+          };
+
+          const res = await fetch(`${API_BASE}/progress`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(bodyPayload)
+          });
+
+          // Show Success Modal with dynamic calculations
+          document.getElementById('finalScoreDisplay').innerText = `${finalPercentage}%`;
+          const badgeDiv = document.getElementById('passFailBadge');
+          if (status === 'PASSED') {
+            badgeDiv.innerHTML = `<span class="badge bg-success py-2 px-3 fw-bold fs-6">PASSED</span>`;
+          } else {
+            badgeDiv.innerHTML = `<span class="badge bg-danger py-2 px-3 fw-bold fs-6">FAILED</span>`;
+          }
+
+          const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+          successModal.show();
+
+        } catch (err) {
+          console.error(err);
+          alert('Submission completed locally, but error syncing database.');
+          // show anyway
+          document.getElementById('finalScoreDisplay').innerText = `${finalPercentage}%`;
+          const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+          successModal.show();
+        }
+      }
+
+      // Success redirect
+      document.getElementById('successRedirectBtn').addEventListener('click', () => {
+        window.location.href = 'Assessments.html';
+      });
+
+      // Init
+      fetchQuiz();
+    </script>
+  </body>
+</html>

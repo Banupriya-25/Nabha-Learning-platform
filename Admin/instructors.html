@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Educators - Nabha School LMS</title>
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+      :root {
+        --primary-cyan: #00bcd4;
+        --accent-brown: #AC7F5E;
+        --sidebar-width: 250px;
+      }
+      body {
+        background-color: #f4f6f9;
+        font-family: 'Inter', sans-serif;
+      }
+      .wrapper {
+        display: flex;
+        width: 100%;
+      }
+      #sidebar {
+        min-width: var(--sidebar-width);
+        max-width: var(--sidebar-width);
+        background: #1e2229;
+        color: #fff;
+        min-height: 100vh;
+        z-index: 999;
+      }
+      #sidebar ul.components {
+        padding: 20px 0;
+      }
+      #sidebar ul li a {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        color: #a3afc2;
+        text-decoration: none;
+        border-left: 3px solid transparent;
+      }
+      #sidebar ul li a:hover, #sidebar ul li.active > a {
+        color: #fff;
+        background: #282e38;
+        border-left-color: var(--primary-cyan);
+      }
+      #content {
+        width: 100%;
+        min-height: 100vh;
+      }
+      .navbar-custom {
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        padding: 15px 30px;
+      }
+      .manage-card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="wrapper">
+      <!-- SIDEBAR -->
+      <nav id="sidebar">
+        <div class="sidebar-header p-4" style="background: #15181d; border-bottom: 1px solid #2b313a;">
+          <h5 class="fw-bold mb-0 text-white"><i class="fa-solid fa-graduation-cap text-info me-2"></i>Nabha School</h5>
+          <span class="text-muted small">Systems Admin</span>
+        </div>
+
+        <ul class="list-unstyled components">
+          <li>
+            <a href="index.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+          </li>
+          <li>
+            <a href="student.html"><i class="fa-solid fa-user-graduate"></i> Students Panel</a>
+          </li>
+          <li class="active">
+            <a href="instructors.html"><i class="fa-solid fa-chalkboard-user"></i> Educators Panel</a>
+          </li>
+          <li>
+            <a href="report.html"><i class="fa-solid fa-file-invoice"></i> Audit & Reports</a>
+          </li>
+          <li>
+            <a href="settings.html"><i class="fa-solid fa-sliders"></i> Portal Settings</a>
+          </li>
+          <li>
+            <a href="Profile.html"><i class="fa-solid fa-user-circle"></i> Profile</a>
+          </li>
+          <li>
+            <a href="notification.html"><i class="fa-solid fa-bell"></i> Notifications</a>
+          </li>
+          <li class="mt-4">
+            <a href="#" id="logoutBtn" class="text-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- MAIN CONTENT -->
+      <div id="content">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-custom">
+          <div class="container-fluid p-0">
+            <h4 class="fw-bold mb-0 text-dark">Manage Educators</h4>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+              <span class="badge bg-dark text-white">Punjab Board Administrator</span>
+              <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 35px; height: 35px;" id="avatarInitial">A</div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="container-fluid p-4">
+          <!-- Intro -->
+          <div class="mb-4">
+            <h5 class="fw-bold text-dark mb-1">Educator Accounts Hub</h5>
+            <p class="text-muted small">Update teaching specialists fields, check qualifications, employee designations, or remove accounts completely.</p>
+          </div>
+
+          <!-- Filters -->
+          <div class="card border-0 rounded-4 p-4 shadow-sm bg-white mb-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Search educator name or credentials</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fa-solid fa-search text-muted"></i></span>
+                  <input type="text" class="form-control" id="teacherSearchQuery" placeholder="e.g. Sharma, Verma...">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Filter by Specialty</label>
+                <select class="form-select" id="teacherSubjectFilter">
+                  <option value="all">All Subjects</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Science">Science</option>
+                  <option value="English">English</option>
+                  <option value="Punjabi">Punjabi</option>
+                  <option value="Social Studies">Social Studies</option>
+                  <option value="Computer Science">Computer Science</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result Grid Table -->
+          <div class="card border-0 rounded-4 p-4 shadow-sm bg-white">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Employee ID</th>
+                    <th>Full Name</th>
+                    <th>Email Address</th>
+                    <th>Expertise Specialty</th>
+                    <th>Qualification</th>
+                    <th>Experience (Yrs)</th>
+                    <th>Approval Status</th>
+                    <th class="text-end">Mod Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="teachersTableBody">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOTSTRAP EDIT TEACHER MODAL -->
+    <div class="modal fade" id="editTeacherModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="editTeacherForm">
+            <input type="hidden" id="editTeacherId">
+            <div class="modal-header">
+              <h5 class="fw-bold text-dark mb-0"><i class="fa-solid fa-chalkboard-user text-info me-2"></i>Edit Educator Profile</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Educator Name</label>
+                <input type="text" class="form-control" id="editTeacherName" required>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label class="form-label small fw-semibold">Employee ID</label>
+                  <input type="text" class="form-control" id="editTeacherEmployeeId" required>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-semibold">Years of Experience</label>
+                  <input type="number" class="form-control" id="editTeacherExperience" min="0">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Educational Qualifications</label>
+                <input type="text" class="form-control" id="editTeacherQualification" required placeholder="e.g. B.Sc, B.Ed">
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Specialist Subject Expertise</label>
+                <select class="form-select" id="editTeacherSubject">
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Science">Science (Physics/Chemistry/Bio)</option>
+                  <option value="English">English</option>
+                  <option value="Punjabi">Punjabi</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Social Studies">Social Studies</option>
+                  <option value="Computer Science">Computer Science</option>
+                </select>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Discard</button>
+              <button type="submit" class="btn btn-info text-white fw-bold">Update Record</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE = window.location.origin + '/api';
+      const token = localStorage.getItem('token');
+      const userRole = localStorage.getItem('userRole');
+
+      if (!token || userRole !== 'admin') {
+        window.location.href = '/index.html';
+      }
+
+      // Pre-fill Name
+      const adminName = localStorage.getItem('userName') || 'Administrator';
+      document.getElementById('avatarInitial').innerText = adminName.charAt(0).toUpperCase();
+
+      let globalTeachers = [];
+
+      // Fetch all registered educators
+      async function loadTeachers() {
+        const tbody = document.getElementById('teachersTableBody');
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5"><div class="spinner-border text-info"></div></td></tr>`;
+
+        try {
+          const res = await fetch(`${API_BASE}/auth/users`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (data.success && data.users) {
+            globalTeachers = data.users.filter(u => u.role === 'instructor');
+            renderTable();
+          } else {
+            throw new Error('Error retrieving educator registrations.');
+          }
+        } catch(err) {
+          tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-danger">${err.message}</td></tr>`;
+        }
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('teachersTableBody');
+        const query = document.getElementById('teacherSearchQuery').value.toLowerCase();
+        const subjectFilter = document.getElementById('teacherSubjectFilter').value;
+
+        const filtered = globalTeachers.filter(t => {
+          const nameMatch = t.name.toLowerCase().includes(query) || t.email.toLowerCase().includes(query);
+          const subjectMatch = subjectFilter === 'all' || t.subject === subjectFilter;
+          return nameMatch && subjectMatch;
+        });
+
+        tbody.innerHTML = '';
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">No educator accounts registered.</td></tr>`;
+          return;
+        }
+
+        filtered.forEach(t => {
+          const isApproved = t.isApproved !== false;
+          const approvalBadge = isApproved ?
+            `<span class="badge bg-success text-white"><i class="fa-solid fa-circle-check me-1"></i>Approved</span>` :
+            `<span class="badge bg-warning text-dark"><i class="fa-solid fa-circle-pause me-1"></i>Pending Admin</span>`;
+
+          const approveBtn = isApproved ?
+            `<button class="btn btn-sm btn-outline-warning me-1" title="Revoke Approval" onclick="disapproveUser('${t._id}', 'teacher')">
+               <i class="fa-solid fa-user-slash"></i>
+             </button>` :
+            `<button class="btn btn-sm btn-success me-1 text-white" title="Approve Educator" onclick="approveUser('${t._id}', 'teacher')">
+               <i class="fa-solid fa-user-check"></i>
+             </button>`;
+
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td><code>${t.employeeId || 'EP-1002'}</code></td>
+            <td><strong>${t.name}</strong></td>
+            <td><code>${t.email}</code></td>
+            <td><span class="badge bg-secondary">${t.subject || 'Expert'}</span></td>
+            <td>${t.qualification || 'B.Ed'}</td>
+            <td>${t.experience || '3'} Years</td>
+            <td>${approvalBadge}</td>
+            <td class="text-end">
+              ${approveBtn}
+              <button class="btn btn-outline-info btn-sm me-1" onclick="openEditModal('${t._id}', '${t.name}', '${t.employeeId || ''}', '${t.experience || '3'}', '${t.qualification || ''}', '${t.subject || 'Mathematics'}')">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button class="btn btn-outline-danger btn-sm" onclick="deleteEducator('${t._id}')">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+      }
+
+      // Modal management
+      let bsEditModal;
+      window.openEditModal = function(id, name, employeeId, experience, qualification, subject) {
+        document.getElementById('editTeacherId').value = id;
+        document.getElementById('editTeacherName').value = name;
+        document.getElementById('editTeacherEmployeeId').value = employeeId || 'EP-1004';
+        document.getElementById('editTeacherExperience').value = experience;
+        document.getElementById('editTeacherQualification').value = qualification;
+        document.getElementById('editTeacherSubject').value = subject;
+
+        if (!bsEditModal) {
+          bsEditModal = new bootstrap.Modal(document.getElementById('editTeacherModal'));
+        }
+        bsEditModal.show();
+      };
+
+      // Form Submit
+      document.getElementById('editTeacherForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('editTeacherId').value;
+        const name = document.getElementById('editTeacherName').value;
+        const employeeId = document.getElementById('editTeacherEmployeeId').value;
+        const experience = parseInt(document.getElementById('editTeacherExperience').value);
+        const qualification = document.getElementById('editTeacherQualification').value;
+        const subject = document.getElementById('editTeacherSubject').value;
+
+        try {
+          const res = await fetch(`${API_BASE}/auth/profile/${id}`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ name, employeeId, experience, qualification, subject })
+          });
+          const data = await res.json();
+          if (data.success) {
+            bsEditModal.hide();
+            alert('Educator profile record updated successfully!');
+            loadTeachers();
+          } else {
+            alert(data.message || 'Error updating record.');
+          }
+        } catch(e) {
+          alert('Network or server error.');
+        }
+      });
+
+      // Delete account
+      window.deleteEducator = async function(id) {
+        if (!confirm('Are you absolutely sure you want to delete this educator account? All their uploaded lessons, notes and quizzes will remain on record but will be detached from their profile.')) {
+          return;
+        }
+
+        try {
+          const res = await fetch(`${API_BASE}/auth/users/${id}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (data.success) {
+            alert('Educator account deleted successfully.');
+            loadTeachers();
+          } else {
+            alert(data.message || 'Error deleting account.');
+          }
+        } catch (e) {
+          alert('Server connection error.');
+        }
+      };
+
+      window.approveUser = async function(id, type) {
+        try {
+          const res = await fetch(`${API_BASE}/auth/users/${id}/approve`, {
+            method: 'PUT',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (data.success) {
+            alert('User approved successfully!');
+            if (type === 'student') loadStudents();
+            else if (type === 'teacher') loadTeachers();
+          } else {
+            alert(data.message || 'Error approving user.');
+          }
+        } catch (err) {
+          alert('Network connection error.');
+        }
+      };
+
+      window.disapproveUser = async function(id, type) {
+        try {
+          const res = await fetch(`${API_BASE}/auth/users/${id}/disapprove`, {
+            method: 'PUT',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (data.success) {
+            alert('User approval status updated (Disapproved).');
+            if (type === 'student') loadStudents();
+            else if (type === 'teacher') loadTeachers();
+          } else {
+            alert(data.message || 'Error revoking approval.');
+          }
+        } catch (err) {
+          alert('Network connection error.');
+        }
+      };
+
+      // Event filters
+      document.getElementById('teacherSearchQuery').addEventListener('input', renderTable);
+      document.getElementById('teacherSubjectFilter').addEventListener('change', renderTable);
+
+      // Launch
+      loadTeachers();
+
+      // Logout handler
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.clear();
+        window.location.href = '/index.html';
+      });
+    </script>
+  </body>
+</html>

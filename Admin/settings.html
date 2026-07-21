@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Settings - Nabha School LMS</title>
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+      :root {
+        --primary-cyan: #00bcd4;
+        --accent-brown: #AC7F5E;
+        --sidebar-width: 250px;
+      }
+      body {
+        background-color: #f4f6f9;
+        font-family: 'Inter', sans-serif;
+      }
+      .wrapper {
+        display: flex;
+        width: 100%;
+      }
+      #sidebar {
+        min-width: var(--sidebar-width);
+        max-width: var(--sidebar-width);
+        background: #1e2229;
+        color: #fff;
+        min-height: 100vh;
+        z-index: 999;
+      }
+      #sidebar ul.components {
+        padding: 20px 0;
+      }
+      #sidebar ul li a {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        color: #a3afc2;
+        text-decoration: none;
+        border-left: 3px solid transparent;
+      }
+      #sidebar ul li a:hover, #sidebar ul li.active > a {
+        color: #fff;
+        background: #282e38;
+        border-left-color: var(--primary-cyan);
+      }
+      #content {
+        width: 100%;
+        min-height: 100vh;
+      }
+      .navbar-custom {
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        padding: 15px 30px;
+      }
+      .settings-card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="wrapper">
+      <!-- SIDEBAR -->
+      <nav id="sidebar">
+        <div class="sidebar-header p-4" style="background: #15181d; border-bottom: 1px solid #2b313a;">
+          <h5 class="fw-bold mb-0 text-white"><i class="fa-solid fa-graduation-cap text-info me-2"></i>Nabha School</h5>
+          <span class="text-muted small">Systems Admin</span>
+        </div>
+
+        <ul class="list-unstyled components">
+          <li>
+            <a href="index.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+          </li>
+          <li>
+            <a href="student.html"><i class="fa-solid fa-user-graduate"></i> Students Panel</a>
+          </li>
+          <li>
+            <a href="instructors.html"><i class="fa-solid fa-chalkboard-user"></i> Educators Panel</a>
+          </li>
+          <li>
+            <a href="report.html"><i class="fa-solid fa-file-invoice"></i> Audit & Reports</a>
+          </li>
+          <li class="active">
+            <a href="settings.html"><i class="fa-solid fa-sliders"></i> Portal Settings</a>
+          </li>
+          <li>
+            <a href="Profile.html"><i class="fa-solid fa-user-circle"></i> Profile</a>
+          </li>
+          <li>
+            <a href="notification.html"><i class="fa-solid fa-bell"></i> Notifications</a>
+          </li>
+          <li class="mt-4">
+            <a href="#" id="logoutBtn" class="text-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- MAIN CONTENT -->
+      <div id="content">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-custom">
+          <div class="container-fluid p-0">
+            <h4 class="fw-bold mb-0 text-dark">Portal Configurations</h4>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+              <span class="badge bg-dark text-white">Punjab Board Administrator</span>
+              <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 35px; height: 35px;" id="avatarInitial">A</div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="container-fluid p-4">
+          <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+              <div class="card settings-card p-4 p-md-5">
+                <div class="mb-4">
+                  <h5 class="fw-bold text-dark mb-1">System & Curriculum Control Parameters</h5>
+                  <p class="text-muted small">Adjust general regional settings, PSEB curriculum grade configurations, and system storage limits.</p>
+                </div>
+
+                <div id="settingsAlert" class="alert d-none"></div>
+
+                <form id="settingsForm">
+                  <!-- General Settings Section -->
+                  <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-school text-info me-2"></i>General Parameters</h6>
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">School Smart Initiative Name</label>
+                      <input type="text" class="form-control" id="settingsSchoolName" value="Nabha School LMS" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Jurisdiction Region</label>
+                      <input type="text" class="form-control" id="settingsRegion" value="Nabha, Patiala District, Punjab" required>
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">System Server Mode</label>
+                      <select class="form-select" id="settingsMode">
+                        <option value="production">Active / Production</option>
+                        <option value="maintenance">Maintenance State</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Global Minimum Quiz Pass Score (%)</label>
+                      <input type="number" class="form-control" id="settingsPassScore" value="50" min="33" max="100" required>
+                    </div>
+                  </div>
+
+                  <hr class="my-4">
+
+                  <!-- Features Configuration -->
+                  <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-gears text-info me-2"></i>Syllabus & Feature Controls</h6>
+                  <div class="mb-3">
+                    <div class="form-check form-switch mb-2">
+                      <input class="form-check-input" type="checkbox" id="settingsBilingual" checked>
+                      <label class="form-check-label small" for="settingsBilingual">Enable Bilingual Punjabi/English Translation Interfaces</label>
+                    </div>
+                    <div class="form-check form-switch mb-2">
+                      <input class="form-check-input" type="checkbox" id="settingsLocalUploads" checked>
+                      <label class="form-check-label small" for="settingsLocalUploads">Allow Local MP4 File Upload (Max 100MB)</label>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="settingsNotifications" checked>
+                      <label class="form-check-label small" for="settingsNotifications">Trigger Daily Email Analytics Logs to District Head</label>
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Video Streaming Codec</label>
+                      <select class="form-select" id="settingsCodec">
+                        <option value="h264">H.264 High Profile (Default)</option>
+                        <option value="hevc">HEVC / H.265</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Daily Student Doubt Limits</label>
+                      <input type="number" class="form-control" id="settingsDoubtLimit" value="5" min="1" required>
+                    </div>
+                  </div>
+
+                  <hr class="my-4">
+
+                  <!-- Action Buttons -->
+                  <div class="text-end">
+                    <button type="button" class="btn btn-outline-secondary me-2" onclick="resetSettings()">Discard</button>
+                    <button type="submit" class="btn btn-info text-white px-4 fw-bold">Apply Configurations</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE = window.location.origin + '/api';
+      const token = localStorage.getItem('token');
+      const userRole = localStorage.getItem('userRole');
+
+      if (!token || userRole !== 'admin') {
+        window.location.href = '/index.html';
+      }
+
+      // Pre-fill Name
+      const adminName = localStorage.getItem('userName') || 'Administrator';
+      document.getElementById('avatarInitial').innerText = adminName.charAt(0).toUpperCase();
+
+      // Form Handling
+      document.getElementById('settingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const alertDiv = document.getElementById('settingsAlert');
+        alertDiv.className = 'alert d-none';
+
+        // Retrieve values
+        const schoolName = document.getElementById('settingsSchoolName').value;
+        const passScore = document.getElementById('settingsPassScore').value;
+
+        // Save to LocalStorage configuration mock
+        localStorage.setItem('lms_school_name', schoolName);
+        localStorage.setItem('lms_pass_score', passScore);
+
+        alertDiv.innerText = 'Platform system settings applied and saved successfully!';
+        alertDiv.className = 'alert alert-success d-block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        setTimeout(() => {
+          alertDiv.className = 'alert d-none';
+        }, 3000);
+      });
+
+      window.resetSettings = function() {
+        if (confirm('Discard edits and reload last configurations?')) {
+          location.reload();
+        }
+      };
+
+      // Logout handler
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.clear();
+        window.location.href = '/index.html';
+      });
+    </script>
+  </body>
+</html>

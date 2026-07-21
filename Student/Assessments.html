@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assessments - Nabha School LMS</title>
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+      :root {
+        --primary-cyan: #00bcd4;
+        --accent-brown: #AC7F5E;
+        --sidebar-width: 250px;
+      }
+      body {
+        background-color: #f4f6f9;
+        font-family: 'Inter', sans-serif;
+      }
+      .wrapper {
+        display: flex;
+        width: 100%;
+      }
+      #sidebar {
+        min-width: var(--sidebar-width);
+        max-width: var(--sidebar-width);
+        background: #1e2229;
+        color: #fff;
+        min-height: 100vh;
+        z-index: 999;
+      }
+      #sidebar ul.components {
+        padding: 20px 0;
+      }
+      #sidebar ul li a {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        color: #a3afc2;
+        text-decoration: none;
+        border-left: 3px solid transparent;
+      }
+      #sidebar ul li a:hover, #sidebar ul li.active > a {
+        color: #fff;
+        background: #282e38;
+        border-left-color: var(--primary-cyan);
+      }
+      #content {
+        width: 100%;
+        min-height: 100vh;
+      }
+      .navbar-custom {
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        padding: 15px 30px;
+      }
+      .quiz-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        background: #fff;
+        transition: transform 0.2s;
+        height: 100%;
+      }
+      .quiz-card:hover {
+        transform: translateY(-4px);
+      }
+      .tab-nav-btn {
+        border: none;
+        background: none;
+        font-weight: 600;
+        padding: 10px 20px;
+        color: #6c757d;
+        border-bottom: 3px solid transparent;
+        transition: all 0.2s;
+      }
+      .tab-nav-btn.active {
+        color: var(--primary-cyan);
+        border-bottom-color: var(--primary-cyan);
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="wrapper">
+      <!-- SIDEBAR -->
+      <nav id="sidebar">
+        <div class="sidebar-header p-4" style="background: #15181d; border-bottom: 1px solid #2b313a;">
+          <h5 class="fw-bold mb-0 text-white"><i class="fa-solid fa-graduation-cap text-info me-2"></i>Nabha School</h5>
+          <span class="text-muted small">Student Portal</span>
+        </div>
+
+        <ul class="list-unstyled components">
+          <li>
+            <a href="home.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+          </li>
+          <li>
+            <a href="Courses.html"><i class="fa-solid fa-book-open"></i> Courses</a>
+          </li>
+          <li>
+            <a href="ContentHub.html"><i class="fa-solid fa-file-pdf"></i> Content Hub</a>
+          </li>
+          <li class="active">
+            <a href="Assessments.html"><i class="fa-solid fa-list-check"></i> Assessments</a>
+          </li>
+          <li>
+            <a href="Analytics.html"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+          </li>
+          <li>
+            <a href="HelpDesk.html"><i class="fa-solid fa-headset"></i> Help Desk</a>
+          </li>
+          <li>
+            <a href="Profile.html"><i class="fa-solid fa-user-circle"></i> Profile</a>
+          </li>
+          <li>
+            <a href="Notification.html"><i class="fa-solid fa-bell"></i> Notifications</a>
+          </li>
+          <li class="mt-4">
+            <a href="#" id="logoutBtn" class="text-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- MAIN CONTENT -->
+      <div id="content">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-custom">
+          <div class="container-fluid p-0">
+            <h4 class="fw-bold mb-0 text-dark">Assessments & Quizzes</h4>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+              <span class="badge bg-info text-dark" id="currentClassDisplay">Class 10</span>
+              <div class="bg-info text-dark rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 35px; height: 35px;" id="avatarInitial">S</div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="container-fluid p-4">
+          <!-- Introduction -->
+          <div class="mb-4">
+            <h5 class="fw-bold text-dark mb-1">Punjab Board Exam Prep & Evaluation</h5>
+            <p class="text-muted small">Solve bite-sized tests structured around subjects. Gain achievement scorecards and unlock badges.</p>
+          </div>
+
+          <!-- Tab Navigation Filters -->
+          <div class="d-flex border-bottom mb-4">
+            <button class="tab-nav-btn active" id="btnTabAll">All Quizzes</button>
+            <button class="tab-nav-btn" id="btnTabPending">Pending</button>
+            <button class="tab-nav-btn" id="btnTabCompleted">Completed</button>
+          </div>
+
+          <!-- Quizzes Grid -->
+          <div class="row g-4" id="quizzesGrid">
+            <!-- Dynamically populated cards -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREPARING ASSESSMENT MODAL (LOADING STATE) -->
+    <div class="modal fade" id="preparingModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center border-0 p-4 shadow">
+          <div class="modal-body">
+            <div class="spinner-grow text-info mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+            <h5 class="fw-bold text-dark">Preparing Assessment...</h5>
+            <p class="text-muted small mb-0">Configuring Punjab board MCQs & loading timer engines. Do not close this browser tab.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE = window.location.origin + '/api';
+      const token = localStorage.getItem('token');
+      const userId = localStorage.getItem('userId');
+
+      if (!token) {
+        window.location.href = '/index.html';
+      }
+
+      // Populate avatar initial
+      const name = localStorage.getItem('userName') || 'S';
+      document.getElementById('avatarInitial').innerText = name.charAt(0).toUpperCase();
+
+      let activeGrade = localStorage.getItem('userGrade') || 'Class 10';
+      document.getElementById('currentClassDisplay').innerText = activeGrade;
+
+      let currentTab = 'all'; // all, pending, completed
+
+      // 12 Fallback quizzes mapped for Class 1 to Class 12 (1 per grade)
+      const fallbacks = [];
+      const subjects = ['Mathematics', 'Science', 'English', 'Punjabi', 'Hindi', 'Social Studies', 'Computer Science', 'Physics', 'Chemistry', 'Biology'];
+
+      for (let c = 1; c <= 12; c++) {
+        const classStr = `Class ${c}`;
+        const sub = subjects[c % subjects.length];
+        
+        // Mock questions
+        const questions = [
+          {
+            type: 'mcq',
+            text: 'Which number is neither prime nor composite?',
+            options: ['0', '1', '2', '3'],
+            correctAnswer: '1'
+          },
+          {
+            type: 'mcq',
+            text: 'What is the absolute SI unit of electric potential difference?',
+            options: ['Ohm', 'Ampere', 'Watt', 'Volt'],
+            correctAnswer: 'Volt'
+          },
+          {
+            type: 'short',
+            text: 'Write the definition of a standard rational number.',
+            modelAnswer: 'A number written in the form of p/q where p and q are integers and q is not equal to zero.'
+          }
+        ];
+
+        fallbacks.push({
+          _id: `quiz_fall_${c}`,
+          title: `${sub} Diagnostic Quiz - Prep Exam`,
+          description: `Self-assessment test verifying fundamental concepts of ${sub} based strictly on PSEB standards.`,
+          subject: sub,
+          classLevel: classStr,
+          timeLimit: 15,
+          passMark: 50,
+          questions
+        });
+      }
+
+      // Configure Tab events
+      const btnTabAll = document.getElementById('btnTabAll');
+      const btnTabPending = document.getElementById('btnTabPending');
+      const btnTabCompleted = document.getElementById('btnTabCompleted');
+
+      function clearTabs() {
+        btnTabAll.classList.remove('active');
+        btnTabPending.classList.remove('active');
+        btnTabCompleted.classList.remove('active');
+      }
+
+      btnTabAll.addEventListener('click', () => { clearTabs(); btnTabAll.classList.add('active'); currentTab = 'all'; loadQuizzes(); });
+      btnTabPending.addEventListener('click', () => { clearTabs(); btnTabPending.classList.add('active'); currentTab = 'pending'; loadQuizzes(); });
+      btnTabCompleted.addEventListener('click', () => { clearTabs(); btnTabCompleted.classList.add('active'); currentTab = 'completed'; loadQuizzes(); });
+
+      // Load & Merge Quizzes with Student Progress Logs
+      async function loadQuizzes() {
+        const grid = document.getElementById('quizzesGrid');
+        grid.innerHTML = `<div class="col-12 text-center my-5"><div class="spinner-border text-info"></div></div>`;
+
+        try {
+          // Fetch student progress
+          const progressRes = await fetch(`${API_BASE}/progress/${userId}`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const progressData = await progressRes.json();
+          const progressList = progressData.success ? progressData.progress : [];
+
+          // Fetch quizzes from DB
+          const quizzesRes = await fetch(`${API_BASE}/quizzes`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const quizzesData = await quizzesRes.json();
+          let dbQuizzes = [];
+          if (quizzesData.success && quizzesData.quizzes) {
+            dbQuizzes = quizzesData.quizzes;
+          }
+
+          // Filter by student active class
+          const filteredFallbacks = fallbacks.filter(item => item.classLevel === activeGrade);
+          const filteredDb = dbQuizzes.filter(item => item.classLevel === activeGrade);
+
+          const mergedQuizzes = [...filteredDb, ...filteredFallbacks];
+
+          // Map progress logs to quiz items
+          const mapped = mergedQuizzes.map(quiz => {
+            // Find corresponding progress log
+            const log = progressList.find(p => p.quizId && (p.quizId._id === quiz._id || p.quizId.id === quiz._id));
+            let status = 'Pending';
+            let score = null;
+            let percent = 0;
+
+            if (log) {
+              status = 'Completed';
+              score = log.score;
+              percent = log.score; // Out of 100
+              // Check if failed
+              const passVal = quiz.passMark || 50;
+              if (percent < passVal) {
+                status = 'Failed';
+              }
+            }
+
+            return {
+              ...quiz,
+              status,
+              score,
+              percent
+            };
+          });
+
+          // Apply Tab Filtering
+          let finalQuizzes = mapped;
+          if (currentTab === 'pending') {
+            finalQuizzes = mapped.filter(q => q.status === 'Pending');
+          } else if (currentTab === 'completed') {
+            finalQuizzes = mapped.filter(q => q.status === 'Completed' || q.status === 'Failed');
+          }
+
+          if (finalQuizzes.length === 0) {
+            grid.innerHTML = `<div class="col-12 text-center text-muted py-5"><p>No quizzes available in this tab.</p></div>`;
+            return;
+          }
+
+          // Render Grid
+          grid.innerHTML = '';
+          finalQuizzes.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'col-md-6';
+
+            // Configure status badge
+            let badgeHtml = '';
+            let btnHtml = '';
+            
+            if (item.status === 'Pending') {
+              badgeHtml = `<span class="badge bg-warning text-dark"><i class="fa-regular fa-clock me-1"></i> Pending</span>`;
+              btnHtml = `
+                <button class="btn btn-info text-white w-100 py-2 fw-bold" onclick="startQuiz('${item._id}')">
+                  <i class="fa-solid fa-play me-1"></i> Start Quiz
+                </button>
+              `;
+            } else if (item.status === 'Completed') {
+              badgeHtml = `<span class="badge bg-success"><i class="fa-solid fa-circle-check me-1"></i> Completed (${item.percent}%)</span>`;
+              btnHtml = `
+                <button class="btn btn-outline-success w-100 py-2 fw-bold" disabled>
+                  <i class="fa-solid fa-check-double me-1"></i> Passed
+                </button>
+              `;
+            } else {
+              // Failed
+              badgeHtml = `<span class="badge bg-danger"><i class="fa-solid fa-triangle-exclamation me-1"></i> Failed (${item.percent}%)</span>`;
+              btnHtml = `
+                <button class="btn btn-outline-danger w-100 py-2 fw-bold" onclick="startQuiz('${item._id}')">
+                  <i class="fa-solid fa-rotate-left me-1"></i> Re-attempt Quiz
+                </button>
+              `;
+            }
+
+            card.innerHTML = `
+              <div class="card quiz-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h5 class="fw-bold text-dark mb-1">${item.title}</h5>
+                    <span class="badge bg-light text-dark border small">${item.subject}</span>
+                  </div>
+                  ${badgeHtml}
+                </div>
+                <p class="text-muted small mb-4">${item.description}</p>
+                <div class="row text-center border-top border-bottom py-3 mb-4 g-2">
+                  <div class="col-4 border-end">
+                    <span class="text-muted x-small d-block uppercase">Time Limit</span>
+                    <span class="fw-bold text-dark small">${item.timeLimit} Mins</span>
+                  </div>
+                  <div class="col-4 border-end">
+                    <span class="text-muted x-small d-block uppercase">Pass Mark</span>
+                    <span class="fw-bold text-dark small">${item.passMark || 50}%</span>
+                  </div>
+                  <div class="col-4">
+                    <span class="text-muted x-small d-block uppercase">Questions</span>
+                    <span class="fw-bold text-dark small">${item.questions ? item.questions.length : 3}</span>
+                  </div>
+                </div>
+                ${btnHtml}
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+
+        } catch (err) {
+          console.error(err);
+          grid.innerHTML = `<div class="col-12 text-center text-danger py-5"><p>Error connecting to database.</p></div>`;
+        }
+      }
+
+      // Start Quiz Loader Modal Transition
+      window.startQuiz = function(id) {
+        const preparingModal = new bootstrap.Modal(document.getElementById('preparingModal'));
+        preparingModal.show();
+
+        setTimeout(() => {
+          preparingModal.hide();
+          window.location.href = `AssessmentInterfacePage.html?quizId=${id}`;
+        }, 1200);
+      };
+
+      // Load on start
+      loadQuizzes();
+
+      // Logout handler
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.clear();
+        window.location.href = '/index.html';
+      });
+    </script>
+  </body>
+</html>
